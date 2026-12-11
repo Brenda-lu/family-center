@@ -1,7 +1,8 @@
 /** 示例中间件 */
-const passed = async (ctx, next) => {
-	console.log("经过了 user 的 passed 中间件");
-	await next();
-};
+const validLogin = async (ctx, next) => {
+  const { username, password } = ctx.request.body
+  console.log('经过了 user 的 validLogin 中间件', username, password)
+  await next()
+}
 
-module.exports = { passed };
+module.exports = { validLogin }

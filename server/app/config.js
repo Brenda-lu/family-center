@@ -1,8 +1,9 @@
-/** 负责加载 .env 环境变量，并统一导出应用运行所需的配置项（端口、主机、数据库连接信息等）。*/
+/**
+ * 负责加载 .env 环境变量，并统一导出应用运行所需的配置项（端口、主机、数据库连接信息等）。
+ */
 const fs = require("fs");
 const path = require("path");
-// dotenv 模块，用于把 .env 文件中的变量加载到 process.env 中
-const dotenv = require("dotenv");
+const dotenv = require("dotenv"); // dotenv 模块，用于把 .env 文件中的变量加载到 process.env 中
 dotenv.config();
 
 // 读取私钥和公钥

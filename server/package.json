@@ -19,5 +19,8 @@
 		"koa-router": "^14.0.0",
 		"mysql2": "^3.24.6",
 		"nodemon": "^3.1.14"
+	},
+	"devDependencies": {
+		"prettier": "^3.10.2"
 	}
 }
