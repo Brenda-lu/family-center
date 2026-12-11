@@ -5,7 +5,7 @@ const router = createRouter({
   routes: [
     {
       path: '/',
-      redirect: '/main'
+      redirect: '/main/dashboard'
     },
     {
       path: '/login',
@@ -14,10 +14,32 @@ const router = createRouter({
     {
       path: '/main',
       component: () => import('@/views/main/main.vue'),
+      redirect: '/main/dashboard',
       children: [
         {
-          path: '/main/system',
-          component: () => import('@/views/main/system/system.vue')
+          path: 'dashboard',
+          component: () => import('@/views/main/dashboard/dashboard.vue'),
+          meta: { title: '工作台' }
+        },
+        {
+          path: 'dishes',
+          component: () => import('@/views/main/dishes/dishes.vue'),
+          meta: { title: '菜谱管理' }
+        },
+        {
+          path: 'families',
+          component: () => import('@/views/main/families/families.vue'),
+          meta: { title: '家庭管理' }
+        },
+        {
+          path: 'express',
+          component: () => import('@/views/main/express/express.vue'),
+          meta: { title: '快递记录' }
+        },
+        {
+          path: 'logs',
+          component: () => import('@/views/main/logs/logs.vue'),
+          meta: { title: '操作日志' }
         }
       ]
     },
@@ -29,9 +51,12 @@ const router = createRouter({
 })
 
 router.beforeEach((to) => {
-  const token = '123'
+  const token = localStorage.getItem('qp_admin_token')
   if (to.path.startsWith('/main') && !token) {
     return '/login'
+  }
+  if (to.path === '/login' && token) {
+    return '/main/dashboard'
   }
 })
 

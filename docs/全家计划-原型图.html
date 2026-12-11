@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>全家计划 · 原型图</title>
+<style>
+:root{
+  --bg:#f4f5f7;--card:#ffffff;--fg:#1c1e21;--muted:#6b7280;--border:#e3e5e9;--secondary:#eef0f3;
+  --blue:#153f37;--blue-bg:#e9f1ee;--primary-btn:#153f37;--teal:#0f9d8f;--teal-bg:#e4f4f2;--coral:#e05a4e;--coral-bg:#fdece9;
+  --amber:#b97f0e;--amber-bg:#faf2df;--purple:#7a5ad0;--purple-bg:#f0ebfa;--green:#2e9e5b;--green-bg:#e6f4ec;
+  --red:#d64545;--red-bg:#fbeaea;--frame:#ffffff;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#141518;--card:#22242a;--fg:#e8eaee;--muted:#9aa0aa;--border:#34373d;--secondary:#2c2f36;
+    --blue:#8fbcac;--blue-bg:#1e312b;--primary-btn:#1e443b;--teal-bg:#153430;--coral-bg:#3a2422;--amber-bg:#332b16;--purple-bg:#2a2340;
+    --green-bg:#1a3023;--red-bg:#351d1d;--frame:#1d1f24;
+  }
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--fg);padding:32px 28px 48px}
+.page-title{font-size:22px;font-weight:600;margin-bottom:6px}
+.page-sub{font-size:13px;color:var(--muted);margin-bottom:28px;line-height:1.6}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:36px 24px;max-width:1500px}
+.shot{display:flex;flex-direction:column;align-items:center}
+.caption{width:340px;margin-top:14px}
+.caption b{font-size:14px;font-weight:600}
+.caption p{font-size:12px;color:var(--muted);line-height:1.55;margin-top:3px}
+.phone{width:340px;height:660px;background:var(--frame);border:1px solid var(--border);border-radius:28px;overflow:hidden;display:flex;flex-direction:column;position:relative}
+.screen{flex:1;overflow-y:auto;padding:0 16px 12px;scrollbar-width:none}
+.screen::-webkit-scrollbar{display:none}
+.statusbar{display:flex;justify-content:space-between;align-items:center;padding:14px 20px 6px;font-size:12px;font-weight:600;color:var(--muted)}
+.navbar{display:flex;align-items:center;gap:10px;padding:8px 4px 12px}
+.navbar .back{width:26px;height:26px;border:1px solid var(--border);border-radius:8px;display:flex;align-items:center;justify-content:center;color:var(--muted);flex:none}
+.navbar h2{font-size:16px;font-weight:600}
+.navbar .act{margin-left:auto;font-size:13px;color:var(--blue)}
+.h-title{font-size:20px;font-weight:700;padding:6px 4px 2px}
+.h-sub{font-size:12px;color:var(--muted);padding:2px 4px 12px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px;margin-bottom:12px}
+.card-t{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.card-t b{font-size:14px;font-weight:600}
+.card-t .more{font-size:12px;color:var(--muted)}
+.row{display:flex;align-items:center;gap:10px}
+.grow{flex:1;min-width:0}
+.small{font-size:12px;color:var(--muted)}
+.num{font-size:26px;font-weight:700;line-height:1.1}
+.btn{display:block;width:100%;padding:12px;border:none;border-radius:12px;background:var(--primary-btn);color:#fff;font-size:15px;font-weight:600;text-align:center;font-family:inherit}
+.btn.ghost{background:var(--secondary);color:var(--fg)}
+.btn.sm{width:auto;padding:7px 14px;font-size:13px;border-radius:9px}
+.chip{display:inline-block;padding:5px 12px;border:1px solid var(--border);border-radius:999px;font-size:12px;color:var(--muted);margin:0 8px 8px 0;background:var(--card)}
+.chip.on{background:var(--blue-bg);color:var(--blue);border-color:var(--blue)}
+.tag{display:inline-block;padding:3px 9px;border-radius:7px;font-size:11px;font-weight:600}
+.t-blue{background:var(--blue-bg);color:var(--blue)}
+.t-teal{background:var(--teal-bg);color:var(--teal)}
+.t-coral{background:var(--coral-bg);color:var(--coral)}
+.t-amber{background:var(--amber-bg);color:var(--amber)}
+.t-purple{background:var(--purple-bg);color:var(--purple)}
+.t-green{background:var(--green-bg);color:var(--green)}
+.t-red{background:var(--red-bg);color:var(--red)}
+.t-gray{background:var(--secondary);color:var(--muted)}
+.input{display:flex;align-items:center;gap:8px;background:var(--secondary);border:1px solid var(--border);border-radius:12px;padding:12px 14px;font-size:14px;color:var(--muted);margin-bottom:12px}
+.avatar{width:38px;height:38px;border-radius:50%;background:var(--blue-bg);color:var(--blue);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:600;flex:none}
+.avatar.s{width:28px;height:28px;font-size:11px}
+.check{width:20px;height:20px;border-radius:50%;border:1.5px solid var(--border);flex:none}
+.check.done{background:var(--green);border-color:var(--green);position:relative}
+.check.done::after{content:"";position:absolute;left:6px;top:3px;width:5px;height:9px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.tabbar{display:flex;border-top:1px solid var(--border);background:var(--card);padding:8px 4px 14px}
+.tab{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;color:var(--muted)}
+.tab.on{color:var(--blue)}
+.tab svg{width:21px;height:21px}
+.dots{display:inline-block;width:5px;height:5px;border-radius:50%;margin:1px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center}
+.cal .wd{font-size:11px;color:var(--muted);padding:6px 0}
+.cal .d{aspect-ratio:1;border-radius:9px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:13px;padding:4px 0}
+.cal .d.sel{background:var(--primary-btn);color:#fff}
+.cal .d.sel .dots{background:#fff}
+.cal .d.dim{color:var(--muted);opacity:.45}
+.code{font-family:ui-monospace,Menlo,monospace;font-size:20px;font-weight:700;letter-spacing:2px}
+.warn-box{background:var(--amber-bg);border-radius:10px;padding:8px 10px;font-size:12px;color:var(--amber);margin-top:10px}
+.sect{font-size:12px;color:var(--muted);font-weight:600;padding:10px 4px 8px}
+.step{display:flex;gap:10px;margin-bottom:10px}
+.step .n{width:20px;height:20px;border-radius:50%;background:var(--blue-bg);color:var(--blue);font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:center;flex:none;margin-top:1px}
+.float{position:absolute;right:16px;bottom:96px;width:48px;height:48px;border-radius:50%;background:var(--primary-btn);color:#fff;font-size:26px;display:flex;align-items:center;justify-content:center;font-weight:400}
+</style>
+</head>
+<body>
+<div class="page-title">全家计划 · 原型图 v1</div>
+<div class="page-sub">H5 手机端 · 10 个核心页面 · 菜谱/清单/快递/日历四模块共用底部导航（家庭设置入口在首页头像）。配色按事件类型区分：聚餐·红 / 孩子·橙 / 家务·青 / 医疗·紫。</div>
+<div class="grid">
+
+<!-- 1 登录 -->
+<div class="shot"><div class="phone"><div class="statusbar"><span>9:41</span><span>●●●</span></div>
+<div class="screen" style="display:flex;flex-direction:column;justify-content:center;padding:0 22px">
+  <div style="width:56px;height:56px;border-radius:16px;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:700;margin:0 auto 14px">全</div>
+  <div style="text-align:center;font-size:19px;font-weight:700;margin-bottom:4px">全家计划</div>
+  <div style="text-align:center;font-size:12px;color:var(--muted);margin-bottom:26px">吃什么 · 买什么 · 快递 · 家庭安排</div>
+  <div class="input">用户名</div>
+  <div class="input">密码</div>
+  <div class="btn">登 录</div>
+  <div style="display:flex;justify-content:space-between;font-size:13px;color:var(--blue);margin-top:16px">
+    <span>注册新账号</span><span>凭邀请码加入家庭</span>
+  </div>
+</div></div>
+<div class="caption"><b>1 · 登录</b><p>用户名 + 密码，密码前端 RSA 加密传输。新用户注册后二选一：创建家庭 / 凭邀请码加入。</p></div></div>
+
+<!-- 2 首页 -->
+<div class="shot"><div class="phone"><div class="statusbar"><span>9:41</span><span>●●●</span></div>
+<div class="screen">
+  <div class="row" style="padding:6px 4px 14px">
+    <div class="avatar">卢</div>
+    <div class="grow"><div style="font-size:16px;font-weight:600">早上好，美美</div><div class="small">小卢家 · 3 位成员</div></div>
+    <span class="tag t-gray">设置</span>
+  </div>
+  <div class="card" style="background:var(--blue-bg);border-color:var(--blue)" >
+    <div class="row"><div class="grow"><div style="font-size:13px;font-weight:600;color:var(--blue)">待取快递 2 件</div><div class="small" style="color:var(--blue);opacity:.75">菜鸟驿站 · 8-3-1002 等</div></div>
+    <span class="btn sm">去取件</span></div>
+  </div>
+  <div class="card">
+    <div class="card-t"><b>今明两天</b><span class="more">全部 ›</span></div>
+    <div class="row" style="margin-bottom:10px"><span class="tag t-coral">聚餐</span><div class="grow"><div style="font-size:13px">周六全家聚餐</div><div class="small">周六 18:00 · 指派：全家</div></div></div>
+    <div class="row"><span class="tag t-amber">孩子</span><div class="grow"><div style="font-size:13px">交兴趣班学费</div><div class="small">明天 · 指派：美美</div></div></div>
+  </div>
+  <div class="card">
+    <div class="card-t"><b>采购清单</b><span class="more">未勾 5 件 ›</span></div>
+    <div class="row" style="margin-bottom:8px"><span class="check done"></span><div class="grow small" style="text-decoration:line-through">五花肉 500g</div><span class="small">妈妈</span></div>
+    <div class="row"><span class="check"></span><div class="grow" style="font-size:13px">番茄 3 个</div><span class="tag t-teal">冰箱缺</span></div>
+  </div>
+  <div class="card">
+    <div class="card-t"><b>今日推荐</b><span class="more">›</span></div>
+    <div class="row"><div class="grow"><div style="font-size:13px;font-weight:600">番茄炒蛋</div><div class="small">冰箱缺 0 种食材</div></div><span class="tag t-green">匹配 100%</span></div>
+  </div>
+</div>
+<div class="tabbar">
+  <div class="tab on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>首页</div>
+  <div class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h13a3 3 0 0 1 3 3v13H7a3 3 0 0 1-3-3z"/><path d="M8 8h8M8 12h8"/></svg>菜谱</div>
+  <div class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 10l2 2 4-5M9 16h7"/></svg>清单</div>
+  <div class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></svg>快递</div>
+  <div class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>日历</div>
+</div></div>
+<div class="caption"><b>2 · 首页聚合</b><p>一屏看全家状态：待取快递、今明两天事件、清单进度、今日匹配推荐。点击头像进家庭设置。</p></div></div>
+
+<!-- 3 菜谱列表 -->
+<div class="shot"><div class="phone"><div class="statusbar"><span>9:41</span><span>●●●</span></div>
+<div class="screen">
+  <div class="navbar"><h2>菜谱</h2><span class="act">冰箱匹配</span></div>
+  <div class="input" style="padding:9px 14px">搜索菜名 / 食材</div>
+  <div style="margin-bottom:10px">
+    <span class="chip on">全部</span><span class="chip">家常菜</span><span class="chip">快手 · 15分钟</span><span class="chip">低难度</span><span class="chip">荤菜</span>
+  </div>
+  <div class="card">
+    <div class="row"><div class="grow"><div style="font-size:14px;font-weight:600">番茄炒蛋</div><div class="small" style="margin-top:3px">家常菜 · 15 分钟 · 简单</div><div class="small" style="margin-top:3px">番茄 · 鸡蛋 · 小葱</div></div><span class="tag t-green">缺 0 种</span></div>
+  </div>
+  <div class="card">
+    <div class="row"><div class="grow"><div style="font-size:14px;font-weight:600">红烧肉</div><div class="small" style="margin-top:3px">家常菜 · 60 分钟 · 中等</div><div class="small" style="margin-top:3px">缺：冰糖 · 八角</div></div><span class="tag t-amber">缺 2 种</span></div>
+  </div>
+  <div class="card">
+    <div class="row"><div class="grow"><div style="font-size:14px;font-weight:600">清炒西兰花</div><div class="small" style="margin-top:3px">素菜 · 10 分钟 · 简单</div><div class="small" style="margin-top:3px">缺：西兰花 · 蒜</div></div><span class="tag t-amber">缺 2 种</span></div>
+  </div>
+  <div class="card">
+    <div class="row"><div class="grow"><div style="font-size:14px;font-weight:600">可乐鸡翅</div><div class="small" style="margin-top:3px">家常菜 · 30 分钟 · 简单</div><div class="small" style="margin-top:3px">缺：鸡翅 · 可乐</div></div><span class="tag t-red">缺 3 种</span></div>
+  </div>
+</div>
+<div class="tabbar">
+  <div class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>首页</div>
+  <div class="tab on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h13a3 3 0 0 1 3 3v13H7a3 3 0 0 1-3-3z"/><path d="M8 8h8M8 12h8"/></svg>菜谱</div>
+  <div class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 10l2 2 4-5M9 16h7"/></svg>清单</div>
+  <div class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></svg>快递</div>
+  <div class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>日历</div>
+</div></div>
+<div class="caption"><b>3 · 菜谱列表</b><p>全局菜谱库 + 多维筛选。右上「冰箱匹配」开关开启后，按家庭食材池计算匹配度并排序，每道菜显示缺失食材数。</p></div></div>
+
+<!-- 4 菜谱详情 -->
+<div class="shot"><div class="phone"><div class="statusbar"><span>9:41</span><span>●●●</span></div>
+<div class="screen">
+  <div class="navbar"><span class="back">‹</span><h2>红烧肉</h2><span class="act">分享</span></div>
+  <div style="height:120px;border-radius:14px;background:var(--secondary);margin-bottom:14px;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:12px">菜品图</div>
+  <div class="row" style="margin-bottom:14px"><span class="tag t-blue">家常菜</span><span class="tag t-gray">60 分钟</span><span class="tag t-gray">中等难度</span></div>
+  <div class="sect">用料 · 6 种</div>
+  <div class="card" style="padding:6px 14px">
+    <div class="row" style="padding:9px 0;border-bottom:1px solid var(--border)"><div class="grow" style="font-size:13px">五花肉</div><span class="small">500g</span><span class="tag t-green">冰箱有</span></div>
+    <div class="row" style="padding:9px 0;border-bottom:1px solid var(--border)"><div class="grow" style="font-size:13px">冰糖</div><span class="small">20g</span><span class="tag t-amber">缺</span></div>
+    <div class="row" style="padding:9px 0"><div class="grow" style="font-size:13px">八角</div><span class="small">2 颗</span><span class="tag t-amber">缺</span></div>
+  </div>
+  <div class="sect">步骤 · 5 步</div>
+  <div class="step"><span class="n">1</span><div style="font-size:13px;line-height:1.6">五花肉切块冷水下锅，加料酒焯水 3 分钟捞出。</div></div>
+  <div class="step"><span class="n">2</span><div style="font-size:13px;line-height:1.6">小火煸炒出油，加冰糖炒糖色至枣红。</div></div>
+  <div class="btn ghost" style="margin-top:10px">把缺失食材加入采购清单（2 种）</div>
+</div></div>
+<div class="caption"><b>4 · 菜谱详情</b><p>用料逐项对照家庭冰箱池标注「有/缺」，一键把缺失食材合并进家庭采购清单（同食材去重）。</p></div></div>
+
+<!-- 5 冰箱 -->
+<div class="shot"><div class="phone"><div class="statusbar"><span>9:41</span><span>●●●</span></div>
+<div class="screen">
+  <div class="navbar"><span class="back">‹</span><h2>冰箱</h2></div>
+  <div class="small" style="padding:0 4px 12px">家庭共享食材池 · 全家共同维护，菜谱匹配以此为准</div>
+  <div class="card">
+    <div class="card-t"><b>肉蛋</b><span class="more">3 项</span></div>
+    <span class="chip">鸡蛋 8 个</span><span class="chip">五花肉 500g</span><span class="chip">培根</span>
+  </div>
+  <div class="card">
+    <div class="card-t"><b>蔬菜</b><span class="more">4 项</span></div>
+    <span class="chip">番茄 3 个</span><span class="chip">小葱</span><span class="chip">土豆 2 个</span><span class="chip">青椒</span>
+  </div>
+  <div class="card">
+    <div class="card-t"><b>调料干货</b><span class="more">5 项</span></div>
+    <span class="chip">生抽</span><span class="chip">老抽</span><span class="chip">料酒</span><span class="chip">盐</span><span class="chip">大米 5kg</span>
+  </div>
+  <div class="input" style="margin-top:4px">+ 添加食材，如「排骨 500g」</div>
+</div>
+<div class="tabbar">
+  <div class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>首页</div>
+  <div class="tab on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h13a3 3 0 0 1 3 3v13H7a3 3 0 0 1-3-3z"/><path d="M8 8h8M8 12h8"/></svg>菜谱</div>
+  <div class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 10l2 2 4-5M9 16h7"/></svg>清单</div>
+  <div class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></svg>快递</div>
+  <div class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>日历</div>
+</div></div>
+<div class="caption"><b>5 · 冰箱食材池</b><p>家庭维度共享，按分组展示、实时增删。谁买回菜谁顺手更新，匹配结果全家同步。</p></div></div>
+
+<!-- 6 采购清单 -->
+<div class="shot"><div class="phone"><div class="statusbar"><span>9:41</span><span>●●●</span></div>
+<div class="screen">
+  <div class="navbar"><h2>采购清单</h2><span class="act">清空已完成</span></div>
+  <div class="warn-box" style="margin:0 0 12px">清单内容有更新（妈妈刚修改），点击刷新后可继续编辑</div>
+  <div class="sect">未采购 · 4 件</div>
+  <div class="card" style="padding:4px 14px">
+    <div class="row" style="padding:11px 0;border-bottom:1px solid var(--border)"><span class="check"></span><div class="grow"><div style="font-size:14px">五花肉 500g</div><div class="small" style="margin-top:2px">来自：红烧肉 · 妈妈</div></div><span class="tag t-gray">肉蛋</span></div>
+    <div class="row" style="padding:11px 0;border-bottom:1px solid var(--border)"><span class="check"></span><div class="grow"><div style="font-size:14px">番茄 3 个</div><div class="small" style="margin-top:2px">手动添加 · 我</div></div><span class="tag t-gray">蔬菜</span></div>
+    <div class="row" style="padding:11px 0"><span class="check"></span><div class="grow"><div style="font-size:14px">冰糖 · 八角</div><div class="small" style="margin-top:2px">来自：红烧肉 · 爸爸</div></div><span class="tag t-gray">调料</span></div>
+  </div>
+  <div class="sect">已采购 · 2 件</div>
+  <div class="card" style="padding:4px 14px">
+    <div class="row" style="padding:11px 0;border-bottom:1px solid var(--border)"><span class="check done"></span><div class="grow small" style="text-decoration:line-through">鸡蛋 10 个</div><span class="small">爸爸</span></div>
+    <div class="row" style="padding:11px 0"><span class="check done"></span><div class="grow small" style="text-decoration:line-through">大米 5kg</div><span class="small">我</span></div>
+  </div>
+</div>
+<div class="tabbar">
+  <div class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>首页</div>
+  <div class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h13a3 3 0 0 1 3 3v13H7a3 3 0 0 1-3-3z"/><path d="M8 8h8M8 12h8"/></svg>菜谱</div>
+  <div class="tab on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 10l2 2 4-5M9 16h7"/></svg>清单</div>
+  <div class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></svg>快递</div>
+  <div class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>日历</div>
+</div></div>
+<div class="caption"><b>6 · 家庭采购清单</b><p>全员实时共享。顶部横幅是 409 冲突提示（服务端 version 校验）——并发编辑时先刷新再改，不做静默覆盖。</p></div></div>
+
+<!-- 7 快递大厅 -->
+<div class="shot"><div class="phone"><div class="statusbar"><span>9:41</span><span>●●●</span></div>
+<div class="screen">
+  <div class="navbar"><h2>快递</h2><span class="act">已取 12 ›</span></div>
+  <div class="sect">今天 · 2 件待取</div>
+  <div class="card">
+    <div class="row" style="margin-bottom:8px"><div class="avatar s">妈</div><span class="small">妈妈 · 10:24 录入</span><span class="tag t-green" style="margin-left:auto">识别成功</span></div>
+    <div class="code">8-3-1002</div>
+    <div class="small" style="margin-top:5px">菜鸟驿站 · 丰巢 3 号柜</div>
+    <div class="row" style="margin-top:10px"><span class="tag t-gray">中通</span><span class="tag t-gray">查看原图</span><span class="small" style="margin-left:auto">左滑标记已取 ›</span></div>
+  </div>
+  <div class="card">
+    <div class="row" style="margin-bottom:8px"><div class="avatar s">美</div><span class="small">我 · 09:02 粘贴短信</span><span class="tag t-amber" style="margin-left:auto">待核对</span></div>
+    <div class="code">6-2-3307</div>
+    <div class="small" style="margin-top:5px">妈妈驿站（识别置信度低）</div>
+    <div class="row" style="margin-top:10px"><span class="tag t-gray">圆通</span><span class="tag t-blue">去核对</span></div>
+  </div>
+  <div class="sect">昨天</div>
+  <div class="card" style="opacity:.55">
+    <div class="row"><div class="avatar s">爸</div><span class="small">爸爸 · 已取</span><span class="tag t-gray" style="margin-left:auto">7-1-2210</span></div>
+  </div>
+  <div class="row" style="gap:10px;margin-top:6px">
+    <div class="btn ghost grow" style="font-size:13px">拍照 / 截图识别</div>
+    <div class="btn ghost grow" style="font-size:13px">粘贴短信</div>
+  </div>
+</div>
+<div class="tabbar">
+  <div class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>首页</div>
+  <div class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h13a3 3 0 0 1 3 3v13H7a3 3 0 0 1-3-3z"/><path d="M8 8h8M8 12h8"/></svg>菜谱</div>
+  <div class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 10l2 2 4-5M9 16h7"/></svg>清单</div>
+  <div class="tab on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></svg>快递</div>
+  <div class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>日历</div>
+</div></div>
+<div class="caption"><b>7 · 快递大厅</b><p>全家时间线：谁录入、取件码、驿站位置一目了然。识别结果分「识别成功 / 待核对」，待核对的先人工确认。左滑标记已取。</p></div></div>
+
+<!-- 8 OCR 确认 -->
+<div class="shot"><div class="phone"><div class="statusbar"><span>9:41</span><span>●●●</span></div>
+<div class="screen">
+  <div class="navbar"><span class="back">‹</span><h2>识别结果确认</h2></div>
+  <div style="height:150px;border-radius:14px;background:var(--secondary);margin-bottom:14px;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:12px">快递截图预览（原图已保存）</div>
+  <div class="card">
+    <div class="card-t"><b>识别到 2 个取件码</b><span class="tag t-amber">1 项待核对</span></div>
+    <div class="row" style="padding:8px 0;border-bottom:1px solid var(--border)">
+      <div class="grow"><div class="code" style="font-size:16px">8-3-1002</div><div class="small" style="margin-top:2px">菜鸟驿站 · 丰巢 3 号柜 · 中通</div></div>
+      <span class="tag t-green">确定</span>
+    </div>
+    <div class="row" style="padding:8px 0">
+      <div class="grow"><div class="code" style="font-size:16px">6-2-3307</div><div class="small" style="margin-top:2px">妈妈驿站 · 申通（位置存疑）</div></div>
+      <span class="tag t-amber">修改</span>
+    </div>
+  </div>
+  <div class="btn">确认入库（2 件）</div>
+  <div class="btn ghost" style="margin-top:10px">重新识别 / 手动补充</div>
+</div></div>
+<div class="caption"><b>8 · OCR 确认弹层</b><p>服务端 tesseract.js 识别 + 正则解析取件码与驿站位置，逐条可改，确认后才入库；一张截图含多个取件码时拆成多条记录。</p></div></div>
+
+<!-- 9 家庭日历 -->
+<div class="shot"><div class="phone"><div class="statusbar"><span>9:41</span><span>●●●</span></div>
+<div class="screen">
+  <div class="navbar"><span class="back">‹</span><h2>2026年12月</h2><span class="act">今天</span></div>
+  <div class="cal" style="margin-bottom:12px">
+    <div class="wd">一</div><div class="wd">二</div><div class="wd">三</div><div class="wd">四</div><div class="wd">五</div><div class="wd">六</div><div class="wd">日</div>
+    <div class="d dim">30</div><div class="d dim">1</div><div class="d dim">2</div><div class="d">3</div><div class="d">4<span><span class="dots" style="background:var(--amber)"></span></span></div><div class="d sel">5<span><span class="dots"></span><span class="dots" style="background:var(--coral)"></span></span></div><div class="d">6</div>
+    <div class="d">7</div><div class="d">8<span><span class="dots" style="background:var(--purple)"></span></span></div><div class="d">9</div><div class="d">10</div><div class="d">11<span><span class="dots" style="background:var(--teal)"></span></span></div><div class="d">12</div><div class="d">13</div>
+    <div class="d">14</div><div class="d">15</div><div class="d">16</div><div class="d">17</div><div class="d">18</div><div class="d">19</div><div class="d">20</div>
+    <div class="d">21</div><div class="d">22</div><div class="d">23</div><div class="d">24</div><div class="d">25</div><div class="d">26</div><div class="d">27</div>
+    <div class="d">28</div><div class="d">29</div><div class="d">30</div><div class="d">31</div><div class="d dim">1</div><div class="d dim">2</div><div class="d dim">3</div>
+  </div>
+  <div class="sect">12月5日 · 周六 · 2 件事</div>
+  <div class="card">
+    <div class="row" style="margin-bottom:10px"><span class="tag t-coral">聚餐</span><div class="grow"><div style="font-size:14px;font-weight:600">周六全家聚餐</div><div class="small" style="margin-top:2px">18:00 · 全家 · 创建：妈妈</div></div></div>
+    <div class="row"><span class="tag t-gray">出行</span><div class="grow"><div style="font-size:14px">去外婆家</div><div class="small" style="margin-top:2px">上午 · 指派：爸爸 · 创建：我</div></div></div>
+  </div>
+  <div class="small" style="text-align:center;padding:8px">我的事件：明天「交兴趣班学费」<span style="color:var(--blue)"> 查看全部 ›</span></div>
+  <div class="float">+</div>
+</div>
+<div class="tabbar">
+  <div class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>首页</div>
+  <div class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h13a3 3 0 0 1 3 3v13H7a3 3 0 0 1-3-3z"/><path d="M8 8h8M8 12h8"/></svg>菜谱</div>
+  <div class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 10l2 2 4-5M9 16h7"/></svg>清单</div>
+  <div class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></svg>快递</div>
+  <div class="tab on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>日历</div>
+</div></div>
+<div class="caption"><b>9 · 家庭日历（月视图）</b><p>事件式：格子里按类型打色点，点选日期看当日事件。指派给我的事件在底部汇总。右下角 + 新建事件。</p></div></div>
+
+<!-- 10 家庭设置 -->
+<div class="shot"><div class="phone"><div class="statusbar"><span>9:41</span><span>●●●</span></div>
+<div class="screen">
+  <div class="navbar"><span class="back">‹</span><h2>家庭设置</h2></div>
+  <div class="card" style="text-align:center;padding:20px">
+    <div style="font-size:16px;font-weight:700;margin-bottom:4px">小卢家</div>
+    <div class="small">创建于 2026-12 · 3 位成员</div>
+    <div style="margin-top:14px;background:var(--secondary);border-radius:10px;padding:10px">
+      <div class="small" style="margin-bottom:4px">家庭邀请码</div>
+      <div class="code" style="color:var(--blue)">LUJIA-8842</div>
+      <div class="small" style="margin-top:6px;color:var(--blue)">复制 / 重置（管理员）</div>
+    </div>
+  </div>
+  <div class="sect">成员</div>
+  <div class="card" style="padding:4px 14px">
+    <div class="row" style="padding:11px 0;border-bottom:1px solid var(--border)"><div class="avatar s">美</div><div class="grow"><div style="font-size:13px">美美</div><div class="small">美美同学</div></div><span class="tag t-blue">管理员</span></div>
+    <div class="row" style="padding:11px 0;border-bottom:1px solid var(--border)"><div class="avatar s">妈</div><div class="grow"><div style="font-size:13px">妈妈</div><div class="small">11月加入</div></div></div>
+    <div class="row" style="padding:11px 0"><div class="avatar s">爸</div><div class="grow"><div style="font-size:13px">爸爸</div><div class="small">11月加入</div></div><span class="tag t-red">移除</span></div>
+  </div>
+  <div class="card" style="padding:4px 14px;margin-top:14px">
+    <div class="row" style="padding:11px 0;border-bottom:1px solid var(--border)"><div class="grow" style="font-size:13px">修改密码</div><span style="color:var(--muted)">›</span></div>
+    <div class="row" style="padding:11px 0"><div class="grow" style="font-size:13px;color:var(--red)">退出登录</div></div>
+  </div>
+</div></div>
+<div class="caption"><b>10 · 家庭设置</b><p>邀请码分享给家人即可加入。管理员可重置邀请码、移除成员；普通成员只能改自己资料。</p></div></div>
+
+<style>
+.admin-title{font-size:18px;font-weight:600;margin:48px 0 6px;padding-top:36px;border-top:1px solid var(--border)}
+.admin-sub{font-size:13px;color:var(--muted);margin-bottom:24px;line-height:1.6}
+.pcgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(740px,1fr));gap:36px 24px;max-width:1560px}
+.pc{width:100%;max-width:780px;height:520px;background:var(--card);border:1px solid var(--border);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.pc .bar{display:flex;gap:6px;padding:10px 14px;border-bottom:1px solid var(--border);align-items:center}
+.pc .bar i{width:10px;height:10px;border-radius:50%;background:var(--secondary);display:inline-block}
+.pc .body{flex:1;display:flex;overflow:hidden}
+.side{width:170px;background:#153f37;color:#fff;flex:none;padding:16px 0;display:flex;flex-direction:column}
+.side .logo{padding:0 18px 16px;font-size:15px;font-weight:600;border-bottom:1px solid rgba(255,255,255,.14);margin-bottom:10px}
+.side .logo small{display:block;font-size:10px;font-weight:400;opacity:.6;margin-top:2px}
+.side .mi{padding:10px 18px;font-size:13px;opacity:.72}
+.side .mi.on{background:rgba(255,255,255,.12);opacity:1;font-weight:600}
+.side .foot{margin-top:auto;padding:10px 18px;font-size:11px;opacity:.55}
+.main{flex:1;overflow-y:auto;padding:16px 20px;scrollbar-width:none}
+.main::-webkit-scrollbar{display:none}
+.crumb{display:flex;align-items:center;margin-bottom:14px}
+.crumb b{font-size:15px;font-weight:600}
+.crumb .r{margin-left:auto;display:flex;align-items:center;gap:10px;font-size:12px;color:var(--muted)}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+.metric{background:var(--secondary);border-radius:12px;padding:14px 16px}
+.metric .l{font-size:12px;color:var(--muted);margin-bottom:6px}
+.metric .v{font-size:24px;font-weight:700}
+.metric .d{font-size:11px;margin-top:4px}
+.d.up{color:var(--green)}.d.down{color:var(--red)}
+.panel{border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin-bottom:16px}
+.panel-t{font-size:13px;font-weight:600;margin-bottom:12px}
+.bars{display:flex;align-items:flex-end;gap:10px;height:110px;padding:0 4px}
+.bars .b{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end}
+.bars .b i{width:60%;background:var(--primary-btn);border-radius:4px 4px 0 0;display:block}
+.bars .b span{font-size:10px;color:var(--muted)}
+.tbl{width:100%;border-collapse:collapse;table-layout:fixed}
+.tbl th{font-size:11px;color:var(--muted);font-weight:600;text-align:left;padding:8px 10px;border-bottom:1px solid var(--border);background:var(--secondary)}
+.tbl td{font-size:12px;padding:9px 10px;border-bottom:1px solid var(--border);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tbl .lnk{color:var(--blue);margin-right:8px}
+.tbl .lnk.red{color:var(--red)}
+.filters{display:flex;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.filters .f{background:var(--secondary);border:1px solid var(--border);border-radius:8px;padding:7px 12px;font-size:12px;color:var(--muted);min-width:120px}
+.filters .q{background:var(--primary-btn);color:#fff;border:none;border-radius:8px;padding:7px 16px;font-size:12px;font-weight:600}
+.filters .r{background:transparent;border:1px solid var(--border);border-radius:8px;padding:7px 16px;font-size:12px;color:var(--muted)}
+.pager{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:12px;color:var(--muted)}
+.pager b{color:var(--fg);font-weight:500}
+.pager .pg{border:1px solid var(--border);border-radius:6px;padding:3px 9px}
+.pager .pg.on{background:var(--primary-btn);color:#fff;border-color:var(--primary-btn)}
+.login-pc{flex:1;display:flex;align-items:center;justify-content:center;background:var(--secondary)}
+.login-card{width:340px;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:28px}
+</style>
+<div class="admin-title">管理端 · PC（v1）</div>
+<div class="admin-sub">与管理端账号分表、令牌分域。菜单：工作台 / 菜谱管理 / 家庭管理 / 快递记录 / 操作日志。列表页统一走配置化表格 + 查询区（对应简历里的 n-table / n-search 方案）。</div>
+<div class="pcgrid">
+
+<div class="shot"><div class="pc"><div class="bar"><i></i><i></i><i></i><span style="font-size:11px;color:var(--muted);margin-left:8px">admin.jiahuajihua.com</span></div>
+<div class="login-pc"><div class="login-card">
+  <div style="text-align:center;font-size:16px;font-weight:700;margin-bottom:4px">全家计划 · 管理端</div>
+  <div style="text-align:center;font-size:12px;color:var(--muted);margin-bottom:20px">管理员账号与客户端分表，独立登录</div>
+  <div class="input" style="background:var(--secondary)">管理员账号</div>
+  <div class="input" style="background:var(--secondary)">密码</div>
+  <div class="btn">登 录</div>
+  <div style="text-align:center;font-size:11px;color:var(--muted);margin-top:14px">首次登录或重置密码后强制修改密码</div>
+</div></div></div>
+<div class="caption" style="width:auto"><b>A · 管理端登录</b><p>admin 账号独立分表（admin_account），与客户端用户完全隔离；RSA 加密传输 + bcrypt 存储，首登强制改密。</p></div></div>
+
+<div class="shot"><div class="pc"><div class="bar"><i></i><i></i><i></i><span style="font-size:11px;color:var(--muted);margin-left:8px">admin.jiahuajihua.com/console</span></div>
+<div class="body">
+  <div class="side">
+    <div class="logo">全家计划<small>管理端</small></div>
+    <div class="mi on">工作台</div><div class="mi">菜谱管理</div><div class="mi">家庭管理</div><div class="mi">快递记录</div><div class="mi">操作日志</div>
+    <div class="foot">admin · 退出</div>
+  </div>
+  <div class="main">
+    <div class="crumb"><b>工作台</b><div class="r"><span>2026-12-11 10:00</span><span class="avatar s" style="background:var(--blue-bg);color:var(--blue)">A</span></div></div>
+    <div class="metrics">
+      <div class="metric"><div class="l">注册用户</div><div class="v">128</div><div class="d up">本周 +6</div></div>
+      <div class="metric"><div class="l">家庭数</div><div class="v">42</div><div class="d up">本周 +2</div></div>
+      <div class="metric"><div class="l">菜谱库</div><div class="v">56</div><div class="d">上周 +4</div></div>
+      <div class="metric"><div class="l">今日快递录入</div><div class="v">23</div><div class="d">OCR 15 / 粘贴 8</div></div>
+    </div>
+    <div class="panel">
+      <div class="panel-t">近 7 日快递录入量</div>
+      <div class="bars">
+        <div class="b"><i style="height:45%"></i><span>12-05</span></div>
+        <div class="b"><i style="height:60%"></i><span>12-06</span></div>
+        <div class="b"><i style="height:38%"></i><span>12-07</span></div>
+        <div class="b"><i style="height:72%"></i><span>12-08</span></div>
+        <div class="b"><i style="height:55%"></i><span>12-09</span></div>
+        <div class="b"><i style="height:80%"></i><span>12-10</span></div>
+        <div class="b"><i style="height:64%"></i><span>12-11</span></div>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="panel-t">最近操作</div>
+      <table class="tbl"><tr><th style="width:130px">时间</th><th style="width:90px">账号</th><th style="width:100px">模块</th><th>动作</th><th style="width:70px">结果</th></tr>
+      <tr><td>12-11 09:52</td><td>admin</td><td>菜谱管理</td><td>下架「土豆炖牛腩」</td><td><span class="tag t-green">成功</span></td></tr>
+      <tr><td>12-11 09:31</td><td>admin</td><td>家庭管理</td><td>重置「小卢家」邀请码</td><td><span class="tag t-green">成功</span></td></tr>
+      <tr><td>12-10 21:04</td><td>admin</td><td>菜谱管理</td><td>新增「可乐鸡翅」（8 用料 5 步骤）</td><td><span class="tag t-green">成功</span></td></tr>
+      </table>
+    </div>
+  </div>
+</div></div>
+<div class="caption" style="width:auto"><b>B · 工作台</b><p>核心指标 + 近 7 日快递录入趋势 + 最近操作日志。写操作全部记录日志并脱敏（对应需求文档 operation_log 表）。</p></div></div>
+
+<div class="shot"><div class="pc"><div class="bar"><i></i><i></i><i></i><span style="font-size:11px;color:var(--muted);margin-left:8px">admin.jiahuajihua.com/dishes</span></div>
+<div class="body">
+  <div class="side">
+    <div class="logo">全家计划<small>管理端</small></div>
+    <div class="mi">工作台</div><div class="mi on">菜谱管理</div><div class="mi">家庭管理</div><div class="mi">快递记录</div><div class="mi">操作日志</div>
+    <div class="foot">admin · 退出</div>
+  </div>
+  <div class="main">
+    <div class="crumb"><b>菜谱管理</b><div class="r"><span class="btn sm">+ 新增菜谱</span></div></div>
+    <div class="filters">
+      <div class="f">菜名 / 食材关键词</div>
+      <div class="f">分类：全部 ▾</div>
+      <div class="f">难度：全部 ▾</div>
+      <div class="f">状态：全部 ▾</div>
+      <div class="q">查询</div><div class="r">重置</div>
+    </div>
+    <table class="tbl">
+      <tr><th style="width:44px">ID</th><th>菜名</th><th style="width:80px">分类</th><th style="width:64px">难度</th><th style="width:70px">耗时</th><th style="width:64px">用料</th><th style="width:70px">状态</th><th style="width:120px">操作</th></tr>
+      <tr><td>56</td><td>可乐鸡翅</td><td>家常菜</td><td>简单</td><td>30 分钟</td><td>6 种</td><td><span class="tag t-green">上架</span></td><td><span class="lnk">编辑</span><span class="lnk red">下架</span></td></tr>
+      <tr><td>55</td><td>红烧肉</td><td>家常菜</td><td>中等</td><td>60 分钟</td><td>6 种</td><td><span class="tag t-green">上架</span></td><td><span class="lnk">编辑</span><span class="lnk red">下架</span></td></tr>
+      <tr><td>54</td><td>番茄炒蛋</td><td>家常菜</td><td>简单</td><td>15 分钟</td><td>4 种</td><td><span class="tag t-green">上架</span></td><td><span class="lnk">编辑</span><span class="lnk red">下架</span></td></tr>
+      <tr><td>53</td><td>清炒西兰花</td><td>素菜</td><td>简单</td><td>10 分钟</td><td>3 种</td><td><span class="tag t-green">上架</span></td><td><span class="lnk">编辑</span><span class="lnk red">下架</span></td></tr>
+      <tr><td>52</td><td>土豆炖牛腩</td><td>荤菜</td><td>中等</td><td>90 分钟</td><td>8 种</td><td><span class="tag t-gray">下架</span></td><td><span class="lnk">编辑</span><span class="lnk">上架</span></td></tr>
+    </table>
+    <div class="pager">共 <b>56</b> 条<span style="flex:1"></span><span class="pg">‹</span><span class="pg on">1</span><span class="pg">2</span><span class="pg">3</span><span class="pg">›</span></div>
+  </div>
+</div></div>
+<div class="caption" style="width:auto"><b>C · 菜谱管理</b><p>菜谱库由管理端维护，客户端只读。新增/编辑走 Schema 驱动表单（n-form），主表 + 用料 + 步骤同一事务保存。</p></div></div>
+
+<div class="shot"><div class="pc"><div class="bar"><i></i><i></i><i></i><span style="font-size:11px;color:var(--muted);margin-left:8px">admin.jiahuajihua.com/families</span></div>
+<div class="body">
+  <div class="side">
+    <div class="logo">全家计划<small>管理端</small></div>
+    <div class="mi">工作台</div><div class="mi">菜谱管理</div><div class="mi on">家庭管理</div><div class="mi">快递记录</div><div class="mi">操作日志</div>
+    <div class="foot">admin · 退出</div>
+  </div>
+  <div class="main">
+    <div class="crumb"><b>家庭管理</b></div>
+    <div class="filters">
+      <div class="f">家庭名 / 成员名</div>
+      <div class="f">状态：全部 ▾</div>
+      <div class="q">查询</div><div class="r">重置</div>
+    </div>
+    <table class="tbl">
+      <tr><th>家庭名</th><th style="width:90px">创建者</th><th style="width:64px">成员</th><th style="width:110px">邀请码</th><th style="width:90px">清单条目</th><th style="width:90px">创建时间</th><th style="width:130px">操作</th></tr>
+      <tr><td>小卢家</td><td>美美</td><td>3</td><td>LUJIA-8842</td><td>6 条</td><td>2026-11-28</td><td><span class="lnk">详情</span><span class="lnk">重置邀请码</span><span class="lnk red">禁用</span></td></tr>
+      <tr><td>幸福里 302</td><td>王芳</td><td>4</td><td>XFL-2210</td><td>12 条</td><td>2026-11-30</td><td><span class="lnk">详情</span><span class="lnk">重置邀请码</span><span class="lnk red">禁用</span></td></tr>
+      <tr><td>老陈家</td><td>陈建国</td><td>2</td><td>LCJ-7033</td><td>3 条</td><td>2026-12-02</td><td><span class="lnk">详情</span><span class="lnk">重置邀请码</span><span class="lnk red">禁用</span></td></tr>
+      <tr><td>三口之家</td><td>李静</td><td>3</td><td>SK-5568</td><td>8 条</td><td>2026-12-08</td><td><span class="tag t-red" style="margin-right:6px">已禁用</span><span class="lnk">详情</span></td></tr>
+    </table>
+    <div class="pager">共 <b>42</b> 条<span style="flex:1"></span><span class="pg">‹</span><span class="pg on">1</span><span class="pg">2</span><span class="pg">›</span></div>
+  </div>
+</div></div>
+<div class="caption" style="width:auto"><b>D · 家庭管理</b><p>查看家庭详情（成员、清单、快递、日历数据量），可重置邀请码、禁用异常家庭。数据范围隔离：管理端可跨家庭查询，客户端只能看自己家庭。</p></div></div>
+
+<div class="shot"><div class="pc"><div class="bar"><i></i><i></i><i></i><span style="font-size:11px;color:var(--muted);margin-left:8px">admin.jiahuajihua.com/logs</span></div>
+<div class="body">
+  <div class="side">
+    <div class="logo">全家计划<small>管理端</small></div>
+    <div class="mi">工作台</div><div class="mi">菜谱管理</div><div class="mi">家庭管理</div><div class="mi">快递记录</div><div class="mi on">操作日志</div>
+    <div class="foot">admin · 退出</div>
+  </div>
+  <div class="main">
+    <div class="crumb"><b>操作日志</b></div>
+    <div class="filters">
+      <div class="f">账号</div><div class="f">模块：全部 ▾</div><div class="f">2026-12-04 ~ 2026-12-11</div>
+      <div class="q">查询</div><div class="r">重置</div>
+    </div>
+    <table class="tbl">
+      <tr><th style="width:120px">时间</th><th style="width:80px">账号</th><th style="width:90px">模块</th><th>动作</th><th style="width:80px">来源 IP</th><th style="width:60px">耗时</th><th style="width:64px">结果</th></tr>
+      <tr><td>12-11 09:52:14</td><td>admin</td><td>菜谱管理</td><td>下架菜谱 #52（土豆炖牛腩）</td><td>192.168.1.8</td><td>42ms</td><td><span class="tag t-green">成功</span></td></tr>
+      <tr><td>12-11 09:31:02</td><td>admin</td><td>家庭管理</td><td>重置邀请码（家庭 #12）</td><td>192.168.1.8</td><td>38ms</td><td><span class="tag t-green">成功</span></td></tr>
+      <tr><td>12-11 08:47:55</td><td>admin</td><td>登录</td><td>密码登录成功</td><td>192.168.1.8</td><td>215ms</td><td><span class="tag t-green">成功</span></td></tr>
+      <tr><td>12-10 18:22:40</td><td>admin</td><td>登录</td><td>密码登录失败（密码错误 × 3）</td><td>58.20.44.17</td><td>—</td><td><span class="tag t-red">失败</span></td></tr>
+      <tr><td>12-10 18:21:12</td><td>—</td><td>登录</td><td>触发限流：5 次失败后锁定 15 分钟</td><td>58.20.44.17</td><td>—</td><td><span class="tag t-amber">限流</span></td></tr>
+    </table>
+    <div class="pager">共 <b>318</b> 条<span style="flex:1"></span><span class="pg">‹</span><span class="pg on">1</span><span class="pg">2</span><span class="pg">3</span><span class="pg">›</span></div>
+  </div>
+</div></div>
+<div class="caption" style="width:auto"><b>E · 操作日志</b><p>写操作全量落库：账号、模块、动作、IP、耗时、结果；密码和令牌字段入库前脱敏。登录失败与限流事件也在列。</p></div></div>
+
+</div>
+</body>
+</html>

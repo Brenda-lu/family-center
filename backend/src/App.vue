@@ -1,26 +1,16 @@
 <template>
-	<div id="app">
-		<hello-world msg="a coderwhy vue template" />
-		<div>
-			<router-link to="/login">登录</router-link>
-			<router-link to="/main">主页</router-link>
-			<router-link to="/main/system">系统</router-link>
-		</div>
-		<router-view></router-view>
-	</div>
+  <router-view></router-view>
 </template>
 
-<script lang="ts" setup>
-	import HelloWorld from "@/components/HelloWorld.vue";
-</script>
+<script lang="ts" setup></script>
 
 <style>
-	#app {
-		font-family: Avenir, Helvetica, Arial, sans-serif;
-		-webkit-font-smoothing: antialiased;
-		-moz-osx-font-smoothing: grayscale;
-		text-align: center;
-		color: #2c3e50;
-		margin-top: 60px;
-	}
+html.dark {
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: dark) {
+  html {
+    background: #141414;
+  }
+}
 </style>

@@ -1,0 +1,45 @@
+/* 全家计划管理端主题：品牌色 153f37 */
+:root {
+  --el-color-primary: #153f37;
+  --el-color-primary-light-3: #5b7873;
+  --el-color-primary-light-5: #8a9f9b;
+  --el-color-primary-light-7: #b8c6c4;
+  --el-color-primary-light-8: #d0d8d7;
+  --el-color-primary-light-9: #e8eceb;
+  --el-color-primary-dark-2: #11322c;
+}
+html.dark {
+  --el-color-primary: #4d8a79;
+  --el-color-primary-light-3: #35574d;
+  --el-color-primary-light-5: #24423a;
+  --el-color-primary-light-7: #1e3a32;
+  --el-color-primary-light-8: #1c352e;
+  --el-color-primary-light-9: #1a302a;
+  --el-color-primary-dark-2: #6aa08d;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+}
+
+/* 通用页面容器 */
+.page {
+  padding: 16px 20px;
+}
+.page-card {
+  background: var(--el-bg-color);
+  border: 1px solid var(--el-border-color-lighter);
+  border-radius: 10px;
+  padding: 16px;
+  margin-bottom: 16px;
+}
+.page-title {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 14px;
+}
