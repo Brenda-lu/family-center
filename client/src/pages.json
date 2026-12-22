@@ -5,6 +5,10 @@
       "style": { "navigationStyle": "custom" }
     },
     {
+      "path": "pages/register/register",
+      "style": { "navigationStyle": "custom" }
+    },
+    {
       "path": "pages/home/index",
       "style": { "navigationStyle": "custom" }
     },
@@ -47,5 +51,11 @@
   "h5": {
     "title": "全家计划",
     "router": { "mode": "history" }
+  },
+  "easycom": {
+    "autoscan": true,
+    "custom": {
+      "^b-(.*)": "@/components/b-$1/b-$1.vue"
+    }
   }
 }

@@ -1,8 +1,15 @@
 const { signToken, verifyToken } = require('../utils/jwt')
-const userService = require('../service/user.service')
+const userService = require('../service/user.service.js')
 
 class userController {
-  login(ctx) {
+  registerHandle(ctx) {
+    const { username, password } = ctx.request.body
+    console.log(username, password)
+
+    ctx.body = { code: 0, msg: '注册成功' }
+  }
+
+  loginHandle(ctx) {
     // const token = signToken({ userId: 1 });
     ctx.body = {
       token: ''

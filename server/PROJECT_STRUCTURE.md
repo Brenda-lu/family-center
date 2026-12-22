@@ -40,7 +40,7 @@ koa-mysql-template/
 │
 └── utils/
     ├── jwt.js                   # JWT 签发/校验（RS256）
-    └── md5Pass.js               # MD5 密码加密
+    └── bcryptPass.js            # bcrypt 密码加密
 ```
 
 ## 分层职责

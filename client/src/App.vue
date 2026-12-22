@@ -6,6 +6,7 @@ onLaunch(() => {
 </script>
 
 <style>
+@import './static/css/index.scss';
 :root {
   --bg: #f4f5f7;
   --card: #ffffff;

@@ -10,8 +10,8 @@
       <view class="input-box"><input v-model="password" password placeholder="密码" /></view>
       <button class="btn" @click="onLogin">登 录</button>
       <view class="links">
-        <text @click="toast('注册页开发中')">注册新账号</text>
-        <text @click="toast('邀请码加入页开发中')">凭邀请码加入家庭</text>
+        <text @click="goRegister('')">注册新账号</text>
+        <text @click="goRegister('join')">凭邀请码加入家庭</text>
       </view>
     </view>
   </view>
@@ -37,8 +37,9 @@ function onLogin() {
   uni.reLaunch({ url: '/pages/home/index' })
 }
 
-function toast(msg: string) {
-  uni.showToast({ title: msg, icon: 'none' })
+function goRegister(mode: string) {
+  const query = mode ? `?mode=${mode}` : ''
+  uni.navigateTo({ url: `/pages/register/register${query}` })
 }
 </script>
 
