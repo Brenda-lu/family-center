@@ -5,6 +5,13 @@
   align-items: center;
 }
 
+.f_col_start {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+}
+
 .f_center {
   display: flex;
   justify-content: center;
@@ -34,8 +41,14 @@
   font-weight: 600;
   background: var(--primary);
   color: #fff;
+  border: none;
 
-  &_ghost {
+  &::before,
+  &::after {
+    border: none;
+  }
+
+  &.ghost {
     background: var(--secondary);
     color: var(--fg);
   }
@@ -143,5 +156,51 @@
       width: 8rpx;
       height: 16rpx;
     }
+  }
+}
+
+// tabs页的标题
+.tabsNavbar {
+  width: 100%;
+  padding: 30rpx 0;
+  font-size: 36rpx;
+  line-height: 52rpx;
+  font-weight: 900;
+
+  text {
+    font-size: 24rpx;
+    color: var(--primary);
+    font-weight: 500;
+  }
+
+  > view {
+    .back {
+      width: 52rpx;
+      height: 52rpx;
+      border: 1px solid var(--border);
+      border-radius: 10rpx;
+      color: var(--muted);
+      font-size: 40rpx;
+      font-weight: 300;
+
+      &:nth-child(1) {
+        margin-right: 20rpx;
+      }
+      &:nth-last-child(1) {
+        margin-left: 20rpx;
+      }
+    }
+  }
+}
+
+// tabs页的模块名字
+.sectTitle {
+  font-size: 26rpx;
+  color: var(--muted);
+  padding: 18rpx 6rpx;
+
+  text {
+    color: var(--primary);
+    font-size: 22rpx;
   }
 }

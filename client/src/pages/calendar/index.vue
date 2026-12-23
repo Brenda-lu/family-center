@@ -1,56 +1,50 @@
 <template>
-  <b-page index="calendar">
-    <view class="screen">
-      <view class="navbar">
-        <view class="back" @click="prevMonth">‹</view>
-        <text class="nav-title">{{ year }}年{{ month }}月</text>
-        <view class="back" @click="nextMonth">›</view>
-        <text class="nav-act" @click="goToday">今天</text>
+  <b-page index="calendar" class="calendarPage">
+    <view class="tabsNavbar f_between">
+      <view class="f_start">
+        <view class="back f_center" @click="prevMonth">‹</view>
+        {{ year }}年{{ month }}月
+        <view class="back f_center" @click="nextMonth">›</view>
       </view>
 
-      <view class="cal card" style="padding: 10px">
-        <view class="cal-grid">
-          <text v-for="w in weekLabels" :key="w" class="wd">{{ w }}</text>
-          <view
-            v-for="(cell, i) in cells"
-            :key="i"
-            class="d"
-            :class="{ sel: cell.date === selected, dim: cell.dim, empty: !cell.date }"
-            @click="cell.date && (selected = cell.date)"
-          >
-            <text>{{ cell.day }}</text>
-            <view v-if="cell.events.length" class="dots-row">
-              <view v-for="e in cell.events.slice(0, 3)" :key="e.id" class="dot" :class="dotClass(e.type)"></view>
-            </view>
-          </view>
+      <text @click="goToday">回到今天</text>
+    </view>
+
+    <view class="card calCard" style="padding: 10px">
+      <text class="weekend" v-for="w in weekLabels" :key="w">{{ w }}</text>
+      <view
+        :class="['day', 'f_col_center', { select: cell.date === selected, invalid: cell.dim, empty: !cell.date }]"
+        v-for="(cell, i) in cells"
+        :key="i"
+        @click="cell.date && (selected = cell.date)"
+      >
+        <text>{{ cell.day }}</text>
+        <view v-if="cell.events.length" class="dots f_start">
+          <view class="dot" :class="dotClass(e.type)" v-for="e in cell.events.slice(0, 3)" :key="e.id" />
         </view>
       </view>
+    </view>
 
-      <view class="sect">{{ dateLabel(selected) }} · {{ dayEvents.length }} 件事</view>
-      <view class="card">
+    <block v-if="dayEvents.length">
+      <view class="sectTitle">{{ dateLabel(selected) }} · {{ dayEvents.length }} 件事</view>
+      <view class="card eventCard">
         <view
+          :class="['eventItem', 'f_start', { divider: i < dayEvents.length - 1 }]"
           v-for="(e, i) in dayEvents"
           :key="e.id"
-          class="row event-row"
-          :class="{ divider: i < dayEvents.length - 1 }"
         >
           <text class="tag" :class="typeTagClass(e.type)">{{ e.type }}</text>
-          <view class="grow">
-            <view class="event-title">{{ e.title }}</view>
-            <view class="small sub">
+          <view class="f_col_start">
+            <view class="itemTitle">{{ e.title }}</view>
+            <view class="hint">
               {{ e.time ? e.time : '全天' }} · {{ e.assignee ? '指派：' + e.assignee : '全家' }} · 创建：{{ e.creator }}
             </view>
           </view>
         </view>
-        <view v-if="dayEvents.length === 0" class="small empty">这一天没有安排</view>
       </view>
+    </block>
 
-      <view class="small" style="text-align: center; padding: 8px" @click="toast('我的事件列表开发中')">
-        我的事件：明天「交兴趣班学费」 查看全部 ›
-      </view>
-
-      <view class="float-btn" @click="toast('新建事件开发中')">+</view>
-    </view>
+    <view class="addBtn f_center" @click="toast('新建事件开发中')">+</view>
   </b-page>
 </template>
 
@@ -143,86 +137,106 @@ function toast(msg: string) {
 }
 </script>
 
-<style scoped>
-.cal-grid {
-  display: grid;
-  grid-template-columns: repeat(7, 1fr);
-  gap: 2px;
-  text-align: center;
-}
-.wd {
-  font-size: 11px;
-  color: var(--muted);
-  padding: 6px 0;
-}
-.d {
-  aspect-ratio: 1;
-  border-radius: 9px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: 13px;
-  padding: 4px 0;
-  gap: 2px;
-}
-.d.empty {
-  opacity: 0.3;
-}
-.d.dim {
-  color: var(--muted);
-  opacity: 0.45;
-}
-.d.sel {
-  background: var(--primary);
-  color: #fff;
-}
-.dots-row {
-  display: flex;
-  gap: 2px;
-}
-.dot {
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-}
-.dot.coral {
-  background: #e05a4e;
-}
-.dot.amber {
-  background: #b97f0e;
-}
-.dot.teal {
-  background: #0f9d8f;
-}
-.dot.purple {
-  background: #7a5ad0;
-}
-.dot.gray {
-  background: var(--muted);
-}
-.d.sel .dot {
-  background: #fff;
-}
-.event-row {
-  margin-bottom: 10px;
-}
-.event-row:last-child {
-  margin-bottom: 0;
-}
-.event-row.divider {
-  padding-bottom: 10px;
-  border-bottom: 1px solid var(--border);
-}
-.event-title {
-  font-size: 14px;
-  font-weight: 600;
-}
-.sub {
-  margin-top: 2px;
-}
-.empty {
-  text-align: center;
-  padding: 10px 0;
+<style lang="scss" scoped>
+.calendarPage {
+  padding: 0 30rpx 40rpx;
+
+  .calCard {
+    padding: 20rpx;
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4rpx;
+    text-align: center;
+
+    .weekend {
+      font-size: 22rpx;
+      color: var(--muted);
+      padding: 12rpx 0;
+    }
+    .day {
+      aspect-ratio: 1;
+      border-radius: 9px;
+      font-size: 26rpx;
+      padding: 8rpx 0;
+      gap: 4rpx;
+
+      .dots {
+        gap: 4rpx;
+
+        .dot {
+          width: 10rpx;
+          height: 10rpx;
+          border-radius: 50%;
+          &.coral {
+            background: #e05a4e;
+          }
+          &.amber {
+            background: #b97f0e;
+          }
+          &.teal {
+            background: #0f9d8f;
+          }
+          &.purple {
+            background: #7a5ad0;
+          }
+          &.gray {
+            background: var(--muted);
+          }
+        }
+      }
+
+      &.select {
+        background: var(--primary);
+        color: #fff;
+
+        .dot {
+          background: #fff !important;
+        }
+      }
+      &.empty {
+        opacity: 0.3;
+      }
+      &.invalid {
+        color: var(--muted);
+        opacity: 0.45;
+      }
+    }
+  }
+
+  .eventCard {
+    .eventItem {
+      margin-bottom: 20rpx;
+      &.divider {
+        padding-bottom: 10px;
+        border-bottom: 1rpx solid var(--border);
+      }
+
+      &:last-child {
+        margin-bottom: 0;
+      }
+
+      .tag {
+        margin-right: 26rpx;
+      }
+
+      .itemTitle {
+        font-size: 30rpx;
+        font-weight: 600;
+        margin-bottom: 4rpx;
+      }
+    }
+  }
+
+  .addBtn {
+    width: 96rpx;
+    height: 96rpx;
+    border-radius: 50%;
+    background: var(--primary);
+    color: #fff;
+    font-size: 50rpx;
+    position: fixed;
+    right: 32rpx;
+    bottom: 200rpx;
+  }
 }
 </style>

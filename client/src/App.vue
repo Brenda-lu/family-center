@@ -33,11 +33,6 @@ onLaunch(() => {
 .screen {
   padding: 0 16px 96px;
 }
-.h-title {
-  font-size: 20px;
-  font-weight: 700;
-  padding: 6px 4px 2px;
-}
 .row {
   display: flex;
   align-items: center;
@@ -66,59 +61,5 @@ onLaunch(() => {
   background: var(--primary-bg);
   color: var(--primary);
   border-color: var(--primary);
-}
-.input-box {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  background: var(--secondary);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 12px 14px;
-  font-size: 14px;
-  margin-bottom: 12px;
-}
-.input-box input {
-  flex: 1;
-  font-size: 14px;
-  color: var(--fg);
-}
-.avatar {
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  background: var(--primary-bg);
-  color: var(--primary);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 14px;
-  font-weight: 600;
-  flex: none;
-}
-.avatar.s {
-  width: 28px;
-  height: 28px;
-  font-size: 11px;
-}
-.code {
-  font-family: ui-monospace, Menlo, monospace;
-  font-size: 20px;
-  font-weight: 700;
-  letter-spacing: 2px;
-}
-.float-btn {
-  position: fixed;
-  right: 16px;
-  bottom: 100px;
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  background: var(--primary);
-  color: #fff;
-  font-size: 26px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
 }
 </style>

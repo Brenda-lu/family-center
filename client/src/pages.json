@@ -3,15 +3,8 @@
     { "path": "pages/auth/login" },
     { "path": "pages/auth/register" },
     { "path": "pages/home/index" },
-    {
-      "path": "pages/fridge/index"
-    },
-    {
-      "path": "pages/shopping/index"
-    },
-    {
-      "path": "pages/express/index"
-    },
+    { "path": "pages/shopping/index" },
+    { "path": "pages/express/index" },
     {
       "path": "pages/calendar/index"
     },

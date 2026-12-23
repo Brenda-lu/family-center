@@ -1,6 +1,6 @@
 <template>
   <b-page index="shopping" class="shoppingPage">
-    <view class="nav f_between">
+    <view class="tabsNavbar f_between">
       采购清单
       <text @click="clearDone">清空已完成</text>
     </view>
@@ -79,20 +79,6 @@ function clearDone() {
 .shoppingPage {
   padding: 0 30rpx 40rpx;
 
-  // 标题
-  .nav {
-    width: 100%;
-    padding: 30rpx 0;
-    font-size: 36rpx;
-    font-weight: 900;
-
-    text {
-      font-size: 24rpx;
-      color: var(--primary);
-      font-weight: 500;
-    }
-  }
-
   // 提示
   .warnTips {
     background: rgba(185, 127, 14, 0.14);
@@ -104,12 +90,6 @@ function clearDone() {
   }
 
   // 模块信息
-  .sectTitle {
-    font-size: 24rpx;
-    color: var(--muted);
-    padding: 16rpx 6rpx;
-  }
-
   .card {
     padding: 8rpx 28rpx;
 

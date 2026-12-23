@@ -1,87 +1,101 @@
 <template>
-  <b-page index="express">
-    <view class="screen">
-      <view class="navbar">
-        <text class="nav-title">快递</text>
-        <text class="nav-act" @click="toast('已取记录开发中')">已取 {{ takenCount }} ›</text>
-      </view>
+  <b-page index="express" class="expressPage">
+    <view class="tabsNavbar">取快递</view>
 
-      <view class="sect">今天 · {{ todayPending.length }} 件待取</view>
-      <view v-for="r in todayPending" :key="r.id" class="card">
-        <view class="row" style="margin-bottom: 8px">
-          <view class="avatar s">{{ r.member[0] }}</view>
-          <text class="small">{{ r.member }} · {{ r.time }} {{ r.source === 'OCR' ? '识别' : '粘贴短信' }}</text>
-          <text class="tag" :class="r.ocrStatus === 'ok' ? 't-green' : 't-amber'" style="margin-left: auto">
+    <!-- 今天待取 -->
+    <block v-if="todayPending.length">
+      <view class="sectTitle f_between">
+        今天 · {{ todayPending.length }} 件待取
+        <text>左滑已取</text>
+      </view>
+      <view class="card todayCard" v-for="r in todayPending" :key="r.id">
+        <view class="personDesc f_between">
+          <view class="f_start">
+            <view class="avatar f_center">{{ r.member[0] }}</view>
+            <text class="hint">{{ r.member }} · {{ r.time }} {{ r.source === 'OCR' ? '识别' : '粘贴短信' }}</text>
+          </view>
+
+          <text class="tag" :class="r.ocrStatus === 'ok' ? 'green' : 'amber'">
             {{ r.ocrStatus === 'ok' ? '识别成功' : '待核对' }}
           </text>
         </view>
-        <view class="code">{{ r.code }}</view>
-        <view class="small" style="margin-top: 5px">{{ r.location }}</view>
-        <view class="row" style="margin-top: 10px">
-          <text class="tag t-gray">{{ r.carrier }}</text>
-          <text v-if="r.ocrStatus === 'ok'" class="small swipe-hint">左滑标记已取 ›</text>
-          <text v-else class="tag t-blue" @click="openReview(r)">去核对</text>
+
+        <view class="expressDesc">
+          <view class="code">{{ r.code }}</view>
+          <view class="hint">{{ r.location }}</view>
         </view>
       </view>
+    </block>
 
-      <view v-if="takenList.length" class="sect">已取</view>
-      <view v-for="r in takenList" :key="r.id" class="card dim">
-        <view class="row">
-          <view class="avatar s">{{ r.member[0] }}</view>
-          <text class="small">{{ r.member }} · 已取</text>
-          <text class="tag t-gray" style="margin-left: auto">{{ r.code }}</text>
+    <!-- 已取件 -->
+    <block v-if="takenList.length">
+      <view class="sectTitle">已取</view>
+      <view class="card todayCard doneCard" v-for="r in takenList" :key="r.id">
+        <view class="personDesc f_between">
+          <view class="f_start">
+            <view class="avatar f_center">{{ r.member[0] }}</view>
+            <text class="hint">{{ r.member }} · 已取</text>
+          </view>
+          <text class="tag gray">{{ r.code }}</text>
         </view>
       </view>
+    </block>
 
-      <view class="row" style="gap: 10px; margin-top: 6px">
-        <button class="btn ghost grow" style="font-size: 13px" @click="openImport('OCR')">拍照 / 截图识别</button>
-        <button class="btn ghost grow" style="font-size: 13px" @click="openImport('粘贴')">粘贴短信</button>
-      </view>
+    <!-- 按钮 -->
+    <view class="btnGroup f_between">
+      <button class="btn ghost" @click="openImport('OCR')">拍照 / 截图识别</button>
+      <button class="btn ghost" @click="openImport('粘贴')">粘贴短信</button>
     </view>
 
-    <view v-if="showImport" class="mask" @click="showImport = false">
-      <view class="popup" @click.stop>
-        <view class="popup-title">识别结果确认</view>
-        <view class="hero"
-          ><text class="small">{{
-            source === 'OCR' ? '快递截图预览（原图已保存）' : '已解析粘贴的短信正文'
-          }}</text></view
-        >
+    <uni-popup ref="popupRef" type="bottom">
+      <view class="popupWindow" @click.stop>
+        <view class="title">识别结果确认</view>
+        <view class="hero f_center">
+          <text class="hint">{{ source === 'OCR' ? '快递截图预览（原图已保存）' : '已解析粘贴的短信正文' }}</text>
+        </view>
         <view class="card">
-          <view class="card-t">
-            <text class="tt">识别到 {{ parsed.length }} 个取件码</text>
-            <text class="tag t-amber">1 项待核对</text>
+          <view class="c_top f_between">
+            <text>识别到 {{ parsed.length }} 个取件码</text>
+            <view class="tag amber">1 项待核对</view>
           </view>
-          <view v-for="(p, i) in parsed" :key="i" class="row parsed-row" :class="{ divider: i < parsed.length - 1 }">
-            <view class="grow">
-              <view class="code parsed-code">{{ p.code }}</view>
-              <input v-if="p.needsReview" v-model="p.location" class="mini-input" />
-              <view v-else class="small" style="margin-top: 2px">{{ p.location }}</view>
+
+          <view
+            :class="['c_content', 'f_between', { divider: i < parsed.length - 1 }]"
+            v-for="(p, i) in parsed"
+            :key="i"
+          >
+            <view class="f_col_start">
+              <view class="code">{{ p.code }}</view>
+
+              <input v-model="p.location" v-if="p.needsReview" />
+              <view class="hint" v-else>{{ p.location }}</view>
             </view>
-            <text class="tag" :class="p.needsReview ? 't-amber' : 't-green'">{{
-              p.needsReview ? '修改' : '确定'
-            }}</text>
+
+            <text class="tag" :class="p.needsReview ? 'amber' : 'green'">
+              {{ p.needsReview ? '修改' : '确定' }}
+            </text>
           </view>
         </view>
+
         <button class="btn" @click="confirmImport">确认入库（{{ parsed.length }} 件）</button>
-        <button class="btn ghost" style="margin-top: 10px" @click="showImport = false">重新识别 / 手动补充</button>
+        <button class="btn ghost" style="margin-top: 10px" @click="popupRef?.close()">重新识别 / 手动补充</button>
       </view>
-    </view>
+    </uni-popup>
   </b-page>
 </template>
 
 <script setup lang="ts">
 import { computed, reactive, ref } from 'vue'
 import { expressRecords, type ExpressRecord } from '@/mock'
+import type { UniPopupInstance } from '@uni-helper/uni-ui-types'
 
-const showImport = ref(false)
 const source = ref<'OCR' | '粘贴'>('OCR')
 const parsed = reactive<{ code: string; location: string; carrier: string; needsReview: boolean }[]>([])
 
 const todayPending = computed(() => expressRecords.filter((r) => r.dateLabel === 'today' && !r.taken))
 const takenList = computed(() => expressRecords.filter((r) => r.taken))
-const takenCount = computed(() => takenList.value.length)
 
+const popupRef = ref<UniPopupInstance>()
 function openImport(type: 'OCR' | '粘贴') {
   source.value = type
   // TODO: 对接 /api/client/express/ocr（上传图片 → tesseract.js 识别 → 解析器返回候选）或 /api/client/express/parse（粘贴文本）
@@ -91,7 +105,7 @@ function openImport(type: 'OCR' | '粘贴') {
     { code: '8-3-1002', location: '菜鸟驿站 · 丰巢 3 号柜', carrier: '中通', needsReview: false },
     { code: '6-2-3307', location: '妈妈驿站', carrier: '申通', needsReview: true }
   )
-  showImport.value = true
+  popupRef.value?.open()
 }
 
 function confirmImport() {
@@ -110,72 +124,102 @@ function confirmImport() {
     }
     expressRecords.unshift(record)
   }
-  showImport.value = false
+  popupRef.value?.close()
   uni.showToast({ title: '已入库（mock）', icon: 'none' })
-}
-
-function openReview(r: ExpressRecord) {
-  openImport(r.source)
-}
-
-function toast(msg: string) {
-  uni.showToast({ title: msg, icon: 'none' })
 }
 </script>
 
-<style scoped>
-.swipe-hint {
-  margin-left: auto;
+<style lang="scss" scoped>
+.code {
+  font-family: ui-monospace, Menlo, monospace;
+  font-size: 44rpx;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 8rpx;
 }
-.dim {
-  opacity: 0.55;
+
+.expressPage {
+  padding: 0 30rpx 40rpx;
+
+  .todayCard {
+    .personDesc {
+      .avatar {
+        width: 60rpx;
+        height: 60rpx;
+        border-radius: 50%;
+        background: var(--primary-bg);
+        color: var(--primary);
+        font-size: 24rpx;
+        font-weight: 600;
+        margin-right: 20rpx;
+      }
+      .hint {
+        font-size: 26rpx;
+      }
+    }
+
+    .expressDesc {
+      margin: 24rpx 0 4rpx 0;
+    }
+
+    &.doneCard {
+      opacity: 0.55;
+    }
+  }
+
+  .btnGroup {
+    margin-top: 20rpx;
+    .btn {
+      font-size: 26rpx;
+      padding-top: 10rpx;
+      padding-bottom: 10rpx;
+
+      &:nth-child(1) {
+        margin-right: 30rpx;
+      }
+    }
+  }
 }
-.mask {
-  position: fixed;
-  left: 0;
-  right: 0;
-  top: 0;
-  bottom: 0;
-  background: rgba(0, 0, 0, 0.45);
-  z-index: 99;
-  display: flex;
-  align-items: flex-end;
-}
-.popup {
+
+.popupWindow {
   width: 100%;
-  background: var(--bg);
-  border-radius: 20px 20px 0 0;
-  padding: 18px 16px 24px;
-  box-sizing: border-box;
-}
-.popup-title {
-  font-size: 16px;
-  font-weight: 600;
-  margin-bottom: 12px;
-}
-.hero {
-  height: 150px;
-  border-radius: 14px;
-  background: var(--secondary);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 14px;
-}
-.parsed-row {
-  padding: 8px 0;
-}
-.parsed-row.divider {
-  border-bottom: 1px solid var(--border);
-}
-.parsed-code {
-  font-size: 16px;
-}
-.mini-input {
-  margin-top: 4px;
-  padding: 6px 10px;
-  background: var(--secondary);
-  border-radius: 8px;
-  font-size: 12px;
+  background: #fff;
+  border-radius: 40rpx 40rpx 0 0;
+  padding: 36rpx 32rpx 48rpx;
+
+  .title {
+    font-size: 32rpx;
+    font-weight: 600;
+    margin-bottom: 24rpx;
+  }
+
+  .hero {
+    height: 300rpx;
+    border-radius: 28rpx;
+    background: var(--secondary);
+    margin-bottom: 28rpx;
+  }
+
+  .card {
+    .c_content {
+      padding: 16rpx 0;
+      margin-top: 20rpx;
+
+      &.divider {
+        border-bottom: 1px solid var(--border);
+      }
+
+      .code {
+        font-size: 36rpx;
+      }
+
+      input {
+        padding: 12rpx 20rpx;
+        background: var(--secondary);
+        border-radius: 16rpx;
+        font-size: 24rpx;
+      }
+    }
+  }
 }
 </style>
