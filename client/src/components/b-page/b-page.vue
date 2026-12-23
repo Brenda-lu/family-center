@@ -1,47 +1,41 @@
 <template>
-  <view
-    class="pageComp"
-    :style="{ paddingTop: top ? computed_top : 0, paddingBottom: computed_bottom }"
-  >
-    <view class="bg" v-if="bg"></view>
-    <view class="bg bg_img" v-if="bgImg"></view>
-
+  <view class="pageComp" :style="{ paddingTop: top ? computed_top : 0, paddingBottom: computed_bottom }">
+    <view class="bg" v-if="bg" />
     <view style="width: 100%; height: 100%"><slot /></view>
 
-    <view class="footer" v-if="footer"> </view>
+    <b-tabbar :current="currentIndex" v-if="index" />
   </view>
 </template>
 
 <script setup lang="ts">
 import { computed } from 'vue'
 
-const props = defineProps({
-  bg: { type: Boolean, default: true },
-  top: { type: Boolean, default: true },
-  bottom: { type: Boolean, default: true },
-  bgImg: { type: Boolean, default: false },
-  footer: { type: Boolean, default: false }
+interface pageProps {
+  bg: boolean
+  top: boolean
+  index?: string
+}
+const props = withDefaults(defineProps<pageProps>(), {
+  bg: true,
+  top: true
 })
 
-/** 顶部状态栏高度 */
+// 当前标签
+const currentIndex = computed(() => props.index)
+// 顶部状态栏高度
 const computed_top = computed(() => {
   const statusBarHeight = uni.getWindowInfo().statusBarHeight || 0
   return `${statusBarHeight}px`
 })
-
-/** 底部安全区 + 页脚高度 */
+// 底部安全区 + 页脚高度
 const computed_bottom = computed(() => {
   const safeAreaInsetsBottom = uni.getSystemInfoSync().safeAreaInsets?.bottom || 0
-  const footerHeight = '170rpx'
+  const footerHeight = '120rpx'
 
-  if (props.footer && props.bottom) {
+  if (props.index) {
     return `calc(${safeAreaInsetsBottom}px + ${footerHeight})`
-  } else if (props.bottom) {
-    return `${safeAreaInsetsBottom}px`
-  } else if (props.footer) {
-    return footerHeight
   } else {
-    return '0px'
+    return `${safeAreaInsetsBottom}px`
   }
 })
 </script>
@@ -55,22 +49,12 @@ const computed_bottom = computed(() => {
   .bg {
     width: 100vw;
     height: 100vh;
-    background: var(--bg);
+    // background: var(--bg);
+    background: #fff;
     position: fixed;
     top: 0;
     left: 0;
     z-index: -10;
-
-    // &.bg_img {
-    //   background: url(@/assets/img/page-bg.jpg) no-repeat center;
-    //   background-size: 750rpx 100vh;
-    // }
-  }
-
-  .footer {
-    position: absolute;
-    left: 0;
-    bottom: 0;
   }
 }
 </style>

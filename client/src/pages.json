@@ -1,52 +1,29 @@
 {
   "pages": [
+    { "path": "pages/auth/login" },
+    { "path": "pages/auth/register" },
+    { "path": "pages/home/index" },
     {
-      "path": "pages/login/login",
-      "style": { "navigationStyle": "custom" }
+      "path": "pages/fridge/index"
     },
     {
-      "path": "pages/register/register",
-      "style": { "navigationStyle": "custom" }
+      "path": "pages/shopping/index"
     },
     {
-      "path": "pages/home/index",
-      "style": { "navigationStyle": "custom" }
+      "path": "pages/express/index"
     },
     {
-      "path": "pages/dishes/index",
-      "style": { "navigationStyle": "custom" }
+      "path": "pages/calendar/index"
     },
     {
-      "path": "pages/dishes/detail",
-      "style": { "navigationStyle": "custom" }
-    },
-    {
-      "path": "pages/fridge/index",
-      "style": { "navigationStyle": "custom" }
-    },
-    {
-      "path": "pages/shopping/index",
-      "style": { "navigationStyle": "custom" }
-    },
-    {
-      "path": "pages/express/index",
-      "style": { "navigationStyle": "custom" }
-    },
-    {
-      "path": "pages/calendar/index",
-      "style": { "navigationStyle": "custom" }
-    },
-    {
-      "path": "pages/family/index",
-      "style": { "navigationStyle": "custom" }
+      "path": "pages/family/index"
     }
   ],
   "globalStyle": {
     "navigationStyle": "custom",
     "navigationBarTextStyle": "black",
     "navigationBarTitleText": "全家计划",
-    "navigationBarBackgroundColor": "#f4f5f7",
-    "backgroundColor": "#f4f5f7"
+    "backgroundColor": "#fff"
   },
   "h5": {
     "title": "全家计划",

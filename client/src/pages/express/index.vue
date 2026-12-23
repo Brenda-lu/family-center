@@ -1,6 +1,5 @@
 <template>
-  <view>
-    <view class="statusbar"><text>9:41</text><text>●●●</text></view>
+  <b-page index="express">
     <view class="screen">
       <view class="navbar">
         <text class="nav-title">快递</text>
@@ -43,7 +42,11 @@
     <view v-if="showImport" class="mask" @click="showImport = false">
       <view class="popup" @click.stop>
         <view class="popup-title">识别结果确认</view>
-        <view class="hero"><text class="small">{{ source === 'OCR' ? '快递截图预览（原图已保存）' : '已解析粘贴的短信正文' }}</text></view>
+        <view class="hero"
+          ><text class="small">{{
+            source === 'OCR' ? '快递截图预览（原图已保存）' : '已解析粘贴的短信正文'
+          }}</text></view
+        >
         <view class="card">
           <view class="card-t">
             <text class="tt">识别到 {{ parsed.length }} 个取件码</text>
@@ -55,21 +58,20 @@
               <input v-if="p.needsReview" v-model="p.location" class="mini-input" />
               <view v-else class="small" style="margin-top: 2px">{{ p.location }}</view>
             </view>
-            <text class="tag" :class="p.needsReview ? 't-amber' : 't-green'">{{ p.needsReview ? '修改' : '确定' }}</text>
+            <text class="tag" :class="p.needsReview ? 't-amber' : 't-green'">{{
+              p.needsReview ? '修改' : '确定'
+            }}</text>
           </view>
         </view>
         <button class="btn" @click="confirmImport">确认入库（{{ parsed.length }} 件）</button>
         <button class="btn ghost" style="margin-top: 10px" @click="showImport = false">重新识别 / 手动补充</button>
       </view>
     </view>
-
-    <tab-bar current="express" />
-  </view>
+  </b-page>
 </template>
 
 <script setup lang="ts">
 import { computed, reactive, ref } from 'vue'
-import TabBar from '@/components/tab-bar.vue'
 import { expressRecords, type ExpressRecord } from '@/mock'
 
 const showImport = ref(false)

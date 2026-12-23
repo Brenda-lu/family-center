@@ -104,7 +104,12 @@ export const dishes: Dish[] = [
       { name: '生抽', amount: '2 勺' },
       { name: '料酒', amount: '2 勺' }
     ],
-    steps: ['五花肉切块冷水下锅，加料酒焯水 3 分钟', '小火煸炒出油，加冰糖炒糖色至枣红', '加热水没过肉，焖 40 分钟', '大火收汁'],
+    steps: [
+      '五花肉切块冷水下锅，加料酒焯水 3 分钟',
+      '小火煸炒出油，加冰糖炒糖色至枣红',
+      '加热水没过肉，焖 40 分钟',
+      '大火收汁'
+    ],
     missing: ['冰糖', '八角']
   },
   {
@@ -151,14 +156,55 @@ export const shoppingItems: ShoppingItem[] = [
 ]
 
 export const expressRecords: ExpressRecord[] = [
-  { id: 301, member: '妈妈', time: '10:24', dateLabel: 'today', code: '8-3-1002', location: '菜鸟驿站 · 丰巢 3 号柜', carrier: '中通', source: 'OCR', ocrStatus: 'ok', taken: false },
-  { id: 302, member: '我', time: '09:02', dateLabel: 'today', code: '6-2-3307', location: '妈妈驿站', carrier: '圆通', source: '粘贴', ocrStatus: 'needs_review', taken: false },
-  { id: 300, member: '爸爸', time: '昨天 21:15', dateLabel: 'yesterday', code: '7-1-2210', location: '菜鸟驿站 · 2 层货架', carrier: '韵达', source: 'OCR', ocrStatus: 'ok', taken: true }
+  {
+    id: 301,
+    member: '妈妈',
+    time: '10:24',
+    dateLabel: 'today',
+    code: '8-3-1002',
+    location: '菜鸟驿站 · 丰巢 3 号柜',
+    carrier: '中通',
+    source: 'OCR',
+    ocrStatus: 'ok',
+    taken: false
+  },
+  {
+    id: 302,
+    member: '我',
+    time: '09:02',
+    dateLabel: 'today',
+    code: '6-2-3307',
+    location: '妈妈驿站',
+    carrier: '圆通',
+    source: '粘贴',
+    ocrStatus: 'needs_review',
+    taken: false
+  },
+  {
+    id: 300,
+    member: '爸爸',
+    time: '昨天 21:15',
+    dateLabel: 'yesterday',
+    code: '7-1-2210',
+    location: '菜鸟驿站 · 2 层货架',
+    carrier: '韵达',
+    source: 'OCR',
+    ocrStatus: 'ok',
+    taken: true
+  }
 ]
 
 export const events: FamilyEvent[] = [
   { id: 1, title: '交兴趣班学费', date: '2026-12-11', assignee: '美美', type: '孩子', creator: '妈妈' },
-  { id: 2, title: '周六全家聚餐', date: '2026-12-12', time: '18:00', assignee: undefined, type: '聚餐', creator: '妈妈' },
+  {
+    id: 2,
+    title: '周六全家聚餐',
+    date: '2026-12-12',
+    time: '18:00',
+    assignee: undefined,
+    type: '聚餐',
+    creator: '妈妈'
+  },
   { id: 3, title: '去外婆家', date: '2026-12-12', time: '上午', assignee: '爸爸', type: '出行', creator: '我' },
   { id: 4, title: '洗车', date: '2026-12-04', assignee: '爸爸', type: '家务', creator: '妈妈' },
   { id: 5, title: '牙医复诊', date: '2026-12-08', time: '10:00', assignee: '美美', type: '医疗', creator: '我' }
@@ -168,12 +214,12 @@ export const eventTypes = ['聚餐', '孩子', '家务', '医疗', '出行', '�
 
 export function typeTagClass(type: FamilyEvent['type']): string {
   const map: Record<FamilyEvent['type'], string> = {
-    聚餐: 't-coral',
-    孩子: 't-amber',
-    家务: 't-teal',
-    医疗: 't-purple',
-    出行: 't-gray',
-    其他: 't-gray'
+    聚餐: 'coral',
+    孩子: 'amber',
+    家务: 'teal',
+    医疗: 'purple',
+    出行: 'gray',
+    其他: 'gray'
   }
   return map[type]
 }

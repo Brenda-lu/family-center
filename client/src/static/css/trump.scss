@@ -1,11 +1,23 @@
 .formComp {
-  .uni-easyinput__content,
-  .uni-easyinput__content-input {
-    border-radius: 6px !important;
-    background: var(--secondary) !important;
+  .uni-easyinput {
+    border: 1rpx solid var(--secondary);
+    border-radius: 12rpx !important;
+    overflow: hidden;
+    &.uni-easyinput-error {
+      border-color: $uni-color-error;
+    }
+
+    .uni-easyinput__content,
+    .uni-easyinput__content-input {
+      background: var(--secondary) !important;
+    }
+    .uni-easyinput__content-input {
+      height: 84rpx !important;
+      font-size: 28rpx !important;
+    }
   }
-  .uni-easyinput__content-input {
-    height: 44px !important;
-    font-size: 28rpx !important;
+
+  .uni-forms-item__error {
+    font-size: 22rpx !important;
   }
 }

@@ -1,48 +1,57 @@
 <template>
-  <view>
-    <view class="statusbar"><text>9:41</text><text>●●●</text></view>
-    <view class="screen">
-      <view class="navbar">
-        <text class="nav-title">采购清单</text>
-        <text class="nav-act" @click="clearDone">清空已完成</text>
-      </view>
+  <b-page index="shopping" class="shoppingPage">
+    <view class="nav f_between">
+      采购清单
+      <text @click="clearDone">清空已完成</text>
+    </view>
 
-      <view v-if="showConflict" class="warn-box" @click="refresh">
-        清单内容有更新（妈妈刚修改），点击刷新后可继续编辑
-      </view>
+    <view class="warnTips" @click="refresh" v-if="showConflict">
+      清单内容有更新（妈妈刚修改），点击刷新后可继续编辑
+    </view>
 
-      <view class="sect">未采购 · {{ undone.length }} 件</view>
-      <view class="card" style="padding: 4px 14px">
-        <view v-for="item in undone" :key="item.id" class="row item-row" :class="{ divider: item.id !== undone[undone.length - 1].id }">
-          <view class="check" @click="toggle(item)"></view>
-          <view class="grow">
-            <view class="item-name">{{ item.name }}</view>
-            <view class="small sub">{{ item.from }} · {{ item.owner }}</view>
+    <block v-if="undone.length > 0">
+      <view class="sectTitle">未采购 · {{ undone.length }} 件</view>
+      <view class="card">
+        <view
+          :class="['cardItem', 'f_between', { divider: item.id !== undone[undone.length - 1].id }]"
+          v-for="item in undone"
+          :key="item.id"
+        >
+          <view class="f_start">
+            <view class="check" @click="toggle(item)"></view>
+            <view class="desc">
+              <view class="name">{{ item.name }}</view>
+              <view class="hint">{{ item.from }} · {{ item.owner }}</view>
+            </view>
           </view>
-          <text class="tag t-gray">{{ item.group }}</text>
+          <text class="tag gray">{{ item.group }}</text>
         </view>
-        <view v-if="undone.length === 0" class="small empty">都买完了</view>
       </view>
+    </block>
 
-      <view class="sect">已采购 · {{ done.length }} 件</view>
-      <view class="card" style="padding: 4px 14px">
-        <view v-for="item in done" :key="item.id" class="row item-row" :class="{ divider: item.id !== done[done.length - 1].id }">
-          <view class="check done" @click="toggle(item)"></view>
-          <view class="grow">
-            <view class="item-name strikethrough">{{ item.name }}</view>
+    <block v-if="done.length > 0">
+      <view class="sectTitle">已采购 · {{ done.length }} 件</view>
+      <view class="card">
+        <view
+          :class="['cardItem', 'f_between', { divider: item.id !== done[done.length - 1].id }]"
+          v-for="item in done"
+          :key="item.id"
+        >
+          <view class="f_start">
+            <view class="check done" @click="toggle(item)"></view>
+            <view class="desc">
+              <view class="name doneLine">{{ item.name }}</view>
+            </view>
           </view>
           <text class="small">{{ item.owner }}</text>
         </view>
-        <view v-if="done.length === 0" class="small empty">还没有已采购的条目</view>
       </view>
-    </view>
-    <tab-bar current="shopping" />
-  </view>
+    </block>
+  </b-page>
 </template>
 
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import TabBar from '@/components/tab-bar.vue'
 import { shoppingItems, type ShoppingItem } from '@/mock'
 
 const showConflict = ref(true)
@@ -66,32 +75,65 @@ function clearDone() {
 }
 </script>
 
-<style scoped>
-.warn-box {
-  background: rgba(185, 127, 14, 0.14);
-  border-radius: 10px;
-  padding: 8px 10px;
-  font-size: 12px;
-  color: #b97f0e;
-  margin-bottom: 12px;
-}
-.item-row {
-  padding: 11px 0;
-}
-.item-row.divider {
-  border-bottom: 1px solid var(--border);
-}
-.item-name {
-  font-size: 14px;
-}
-.sub {
-  margin-top: 2px;
-}
-.strikethrough {
-  text-decoration: line-through;
-  opacity: 0.55;
-}
-.empty {
-  padding: 12px 0;
+<style lang="scss" scoped>
+.shoppingPage {
+  padding: 0 30rpx 40rpx;
+
+  // 标题
+  .nav {
+    width: 100%;
+    padding: 30rpx 0;
+    font-size: 36rpx;
+    font-weight: 900;
+
+    text {
+      font-size: 24rpx;
+      color: var(--primary);
+      font-weight: 500;
+    }
+  }
+
+  // 提示
+  .warnTips {
+    background: rgba(185, 127, 14, 0.14);
+    border-radius: 8rpx;
+    padding: 14rpx 20rpx;
+    font-size: 24rpx;
+    color: #b97f0e;
+    margin-bottom: 20rpx;
+  }
+
+  // 模块信息
+  .sectTitle {
+    font-size: 24rpx;
+    color: var(--muted);
+    padding: 16rpx 6rpx;
+  }
+
+  .card {
+    padding: 8rpx 28rpx;
+
+    .cardItem {
+      padding: 20rpx 0;
+      &.divider {
+        border-bottom: 1px solid var(--border);
+      }
+
+      .desc {
+        margin-left: 20rpx;
+        .name {
+          font-size: 30rpx;
+          &.doneLine {
+            text-decoration: line-through;
+            opacity: 0.55;
+          }
+        }
+
+        .hint {
+          margin-top: 4rpx;
+        }
+      }
+    }
+  }
 }
 </style>

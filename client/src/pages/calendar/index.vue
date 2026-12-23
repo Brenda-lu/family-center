@@ -1,6 +1,5 @@
 <template>
-  <view>
-    <view class="statusbar"><text>9:41</text><text>●●●</text></view>
+  <b-page index="calendar">
     <view class="screen">
       <view class="navbar">
         <view class="back" @click="prevMonth">‹</view>
@@ -29,7 +28,12 @@
 
       <view class="sect">{{ dateLabel(selected) }} · {{ dayEvents.length }} 件事</view>
       <view class="card">
-        <view v-for="(e, i) in dayEvents" :key="e.id" class="row event-row" :class="{ divider: i < dayEvents.length - 1 }">
+        <view
+          v-for="(e, i) in dayEvents"
+          :key="e.id"
+          class="row event-row"
+          :class="{ divider: i < dayEvents.length - 1 }"
+        >
           <text class="tag" :class="typeTagClass(e.type)">{{ e.type }}</text>
           <view class="grow">
             <view class="event-title">{{ e.title }}</view>
@@ -47,13 +51,11 @@
 
       <view class="float-btn" @click="toast('新建事件开发中')">+</view>
     </view>
-    <tab-bar current="calendar" />
-  </view>
+  </b-page>
 </template>
 
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import TabBar from '@/components/tab-bar.vue'
 import { events, typeTagClass, type FamilyEvent } from '@/mock'
 
 const weekLabels = ['一', '二', '三', '四', '五', '六', '日']
