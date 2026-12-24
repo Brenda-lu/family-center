@@ -3,14 +3,10 @@
     { "path": "pages/auth/login" },
     { "path": "pages/auth/register" },
     { "path": "pages/home/index" },
+    { "path": "pages/home/family" },
     { "path": "pages/shopping/index" },
     { "path": "pages/express/index" },
-    {
-      "path": "pages/calendar/index"
-    },
-    {
-      "path": "pages/family/index"
-    }
+    { "path": "pages/calendar/index" }
   ],
   "globalStyle": {
     "navigationStyle": "custom",

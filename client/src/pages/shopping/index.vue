@@ -43,7 +43,7 @@
               <view class="name doneLine">{{ item.name }}</view>
             </view>
           </view>
-          <text class="small">{{ item.owner }}</text>
+          <text class="hint">{{ item.owner }}</text>
         </view>
       </view>
     </block>

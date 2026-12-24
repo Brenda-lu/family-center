@@ -33,7 +33,7 @@
       <view class="card todayCard doneCard" v-for="r in takenList" :key="r.id">
         <view class="personDesc f_between">
           <view class="f_start">
-            <view class="avatar f_center">{{ r.member[0] }}</view>
+            <view class="avatar">{{ r.member[0] }}</view>
             <text class="hint">{{ r.member }} · 已取</text>
           </view>
           <text class="tag gray">{{ r.code }}</text>
@@ -130,14 +130,6 @@ function confirmImport() {
 </script>
 
 <style lang="scss" scoped>
-.code {
-  font-family: ui-monospace, Menlo, monospace;
-  font-size: 44rpx;
-  font-weight: 700;
-  letter-spacing: 2px;
-  margin-bottom: 8rpx;
-}
-
 .expressPage {
   padding: 0 30rpx 40rpx;
 
@@ -146,12 +138,7 @@ function confirmImport() {
       .avatar {
         width: 60rpx;
         height: 60rpx;
-        border-radius: 50%;
-        background: var(--primary-bg);
-        color: var(--primary);
         font-size: 24rpx;
-        font-weight: 600;
-        margin-right: 20rpx;
       }
       .hint {
         font-size: 26rpx;

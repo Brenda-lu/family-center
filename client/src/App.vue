@@ -29,37 +29,4 @@ onLaunch(() => {
     --primary-bg: #1e312b;
   }
 }
-/* 通用样式 */
-.screen {
-  padding: 0 16px 96px;
-}
-.row {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-.grow {
-  flex: 1;
-  min-width: 0;
-}
-.small {
-  font-size: 12px;
-  color: var(--muted);
-}
-.chip {
-  display: inline-flex;
-  align-items: center;
-  padding: 5px 12px;
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  font-size: 12px;
-  color: var(--muted);
-  margin: 0 8px 8px 0;
-  background: var(--card);
-}
-.chip.on {
-  background: var(--primary-bg);
-  color: var(--primary);
-  border-color: var(--primary);
-}
 </style>

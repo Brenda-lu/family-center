@@ -3,7 +3,7 @@
     <view class="tabsNavbar f_between">
       <view class="f_start">
         <view class="back f_center" @click="prevMonth">‹</view>
-        {{ year }}年{{ month }}月
+        {{ year }}年 {{ month }}月
         <view class="back f_center" @click="nextMonth">›</view>
       </view>
 

@@ -3,7 +3,7 @@
     <!-- 个人信息 -->
     <view class="header f_between">
       <view class="f_start">
-        <view class="logo f_center">卢</view>
+        <view class="avatar">卢</view>
         <view class="desc">
           <view class="hello">早上好，美美</view>
           <view class="hint">小卢家 · 3 位成员</view>
@@ -62,7 +62,7 @@ const recentEvents = computed(() => events.filter((e) => e.date === '2026-12-11'
 const shoppingPreview = computed(() => shoppingItems.slice(0, 2))
 
 function goFamily() {
-  uni.navigateTo({ url: '/pages/family/index' })
+  uni.navigateTo({ url: '/pages/home/family' })
 }
 function goExpress() {
   uni.reLaunch({ url: '/pages/express/index' })
@@ -83,18 +83,15 @@ function goShopping() {
   .header {
     padding: 40rpx 0;
 
-    .logo {
+    .avatar {
       width: 80rpx;
       height: 80rpx;
-      border-radius: 50%;
       font-size: 32rpx;
       font-weight: 900;
-      background: var(--primary-bg);
-      color: var(--primary);
     }
 
     .desc {
-      margin-left: 24rpx;
+      margin-left: 4rpx;
       .hello {
         font-size: 34rpx;
         font-weight: 600;
