@@ -77,7 +77,8 @@ function clearDone() {
 
 <style lang="scss" scoped>
 .shoppingPage {
-  padding: 0 30rpx 40rpx;
+  padding-left: 30rpx;
+  padding-right: 30rpx;
 
   // 提示
   .warnTips {

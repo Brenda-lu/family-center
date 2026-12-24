@@ -1,25 +1,43 @@
 <template>
-  <uni-forms class="formComp" ref="baseFormRef" :modelValue="curFields" :rules="initRules">
+  <uni-forms
+    class="formComp"
+    ref="baseFormRef"
+    :label-position="showName ? 'top' : 'left'"
+    :modelValue="curFields"
+    :rules="initRules"
+  >
     <block v-for="(_, _index) in formData" :key="_index">
-      <uni-forms-item :name="_.value" :label="showName ? _.name : ''" :label-width="showName ? 75 : 0" v-if="!_.hide">
+      <uni-forms-item :name="_.value" :label="showName ? _.name : ''" v-if="!_.hide">
+        <!-- 单选框 -->
         <uni-data-select
           v-if="_.type === 'select'"
           v-model="curFields[_.value]"
           :localdata="_.options"
           :placeholder="_.placeholder || `请选择${_.name}`"
-          :disabled="edit || _.disabled"
+          :disabled="_.disabled"
           @change="changeHandle($event, _)"
         />
-
+        <!-- 单选面板 -->
+        <view class="selectShowClass f_start" v-else-if="_.type === 'selectShow'">
+          <view
+            :class="['item', 'hint', { act: curFields[_.value] === opt.value }]"
+            v-for="opt in _.options"
+            :key="opt.value"
+            @click="curFields[_.value] = opt.value"
+          >
+            {{ opt.text }}
+          </view>
+        </view>
+        <!-- 日期 -->
+        <uni-datetime-picker v-else-if="_.type === 'date'" v-model="curFields[_.value]" type="date" />
+        <!-- 文本 -->
         <uni-easyinput
-          :inputBorder="false"
-          placeholderStyle="font-size:26rpx"
-          primaryColor="#153f37"
           v-else
           v-model="curFields[_.value]"
           :type="_.type"
           :placeholder="_.placeholder || _.name"
-          :disabled="edit"
+          :disabled="_.disabled"
+          primaryColor="#153f37"
           @confirm="emit('keyUp', _)"
         />
       </uni-forms-item>
@@ -35,7 +53,6 @@ import type { UniFormsRules, UniFormsInstance } from '@uni-helper/uni-ui-types'
 
 interface FormPropsInter {
   formData: FormItemInter[]
-  edit?: boolean
   showName?: boolean
 }
 const props = withDefaults(defineProps<FormPropsInter>(), {
@@ -62,7 +79,6 @@ const props = withDefaults(defineProps<FormPropsInter>(), {
       ]
     }
   ],
-  edit: false,
   showName: false
 })
 const emit = defineEmits(['change', 'keyUp'])
@@ -79,7 +95,7 @@ for (const k of props.formData) {
 const curFields = reactive(initData)
 // 表单验证
 const baseFormRef = ref<UniFormsInstance>()
-function validate() {
+function validate(): any {
   return new Promise(async (resolve, reject) => {
     if (!baseFormRef.value) return
     try {
@@ -95,3 +111,23 @@ function changeHandle(e: Event, item: FormItemInter) {
   console.log(e, item)
 }
 </script>
+
+<style lang="scss" scoped>
+.selectShowClass {
+  flex-wrap: wrap;
+  margin-bottom: -16rpx;
+
+  .item {
+    padding: 6rpx 28rpx;
+    border: 1px solid var(--border);
+    border-radius: 999rpx;
+    margin: 0 16rpx 16rpx 0;
+
+    &.act {
+      background: var(--primary-bg);
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+  }
+}
+</style>

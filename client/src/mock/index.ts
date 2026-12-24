@@ -210,7 +210,32 @@ export const events: FamilyEvent[] = [
   { id: 5, title: '牙医复诊', date: '2026-12-08', time: '10:00', assignee: '美美', type: '医疗', creator: '我' }
 ]
 
-export const eventTypes = ['聚餐', '孩子', '家务', '医疗', '出行', '其他'] as const
+export const eventTypes = [
+  {
+    text: '聚餐',
+    value: '聚餐'
+  },
+  {
+    text: '孩子',
+    value: '孩子'
+  },
+  {
+    text: '家务',
+    value: '家务'
+  },
+  {
+    text: '医疗',
+    value: '医疗'
+  },
+  {
+    text: '出行',
+    value: '出行'
+  },
+  {
+    text: '其他',
+    value: '其他'
+  }
+]
 
 export function typeTagClass(type: FamilyEvent['type']): string {
   const map: Record<FamilyEvent['type'], string> = {

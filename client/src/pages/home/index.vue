@@ -77,7 +77,8 @@ function goShopping() {
 
 <style lang="scss" scoped>
 .homePage {
-  padding: 0 30rpx 40rpx;
+  padding-left: 30rpx;
+  padding-right: 30rpx;
 
   // 个人信息
   .header {

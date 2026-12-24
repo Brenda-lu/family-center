@@ -44,18 +44,127 @@
       </view>
     </block>
 
-    <view class="addBtn f_center" @click="toast('新建事件开发中')">+</view>
+    <view class="addBtn f_center" @click="openAdd">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 5V19M5 12H19" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
+      </svg>
+    </view>
+
+    <!-- 新建事件弹窗 -->
+    <uni-popup ref="popupRef" type="bottom">
+      <view class="popupWindow" @click.stop>
+        <view class="title">新建事件</view>
+        <b-form ref="eventFormRef" showName :formData="eventForm" />
+        <button class="btn" @click="submitAdd">保存</button>
+      </view>
+    </uni-popup>
   </b-page>
 </template>
 
 <script setup lang="ts">
-import { computed, ref } from 'vue'
-import { events, typeTagClass, type FamilyEvent } from '@/mock'
+import BForm from '@/components/b-form/b-form.vue'
+import { computed, reactive, ref } from 'vue'
+import { events, eventTypes, family, typeTagClass, type FamilyEvent } from '@/mock'
+import type { UniPopupInstance } from '@uni-helper/uni-ui-types'
+
+// 注册新账号
+const eventForm = [
+  {
+    value: 'title',
+    name: '新事项',
+    placeholder: '如：交兴趣班学费',
+    rules: [{ required: true, errorMessage: '事项 不能为空' }]
+  },
+  {
+    type: 'date',
+    value: 'date',
+    name: '日期',
+    rules: [{ required: true, errorMessage: '日期 不能为空' }]
+  },
+  {
+    value: 'time',
+    name: '时间',
+    placeholder: '如 18:00 或 上午，不填为全天',
+    rules: [{ required: true, errorMessage: '事项 不能为空' }]
+  },
+  {
+    type: 'selectShow',
+    value: 'type',
+    name: '类型',
+    options: eventTypes,
+    rules: [{ required: true, errorMessage: '类型 不能为空' }]
+  },
+  {
+    type: 'selectShow',
+    value: 'assignee',
+    name: '指派给',
+    options: [{ text: '全家', value: '全家' }].concat(
+      family.members.map((_) => {
+        return { text: _.name, value: _.name }
+      })
+    ),
+    rules: [{ required: true, errorMessage: '指派 不能为空' }]
+  }
+]
 
 const weekLabels = ['一', '二', '三', '四', '五', '六', '日']
 const year = ref(2026)
 const month = ref(12)
 const selected = ref('2026-12-05')
+
+// mock 的 events 是普通数组，直接 push 不会触发视图更新，这里用响应式副本
+const allEvents = ref<FamilyEvent[]>([...events])
+
+// 新建事件弹窗
+const popupRef = ref<UniPopupInstance>()
+const form = reactive<{
+  title: string
+  type: FamilyEvent['type']
+  date: string
+  time: string
+  assignee: string
+}>({
+  title: '',
+  type: '其他',
+  date: '',
+  time: '',
+  assignee: ''
+})
+
+function openAdd() {
+  form.title = ''
+  form.type = '其他'
+  form.date = selected.value
+  form.time = ''
+  form.assignee = ''
+  popupRef.value?.open()
+}
+
+function onDateChange(e: { detail: { value: string } }) {
+  form.date = e.detail.value
+}
+
+const eventFormRef = ref<InstanceType<typeof BForm>>()
+async function submitAdd() {
+  try {
+    const formData = await eventFormRef.value?.validate()
+    console.log('表单数据：', formData)
+
+    allEvents.value.push({
+      id: Date.now(),
+      creator: '我',
+      ...formData
+    })
+
+    // selected.value = form.date
+    popupRef.value?.close()
+    uni.showToast({ title: '已添加', icon: 'success' })
+  } catch (error) {
+    console.error('保存事项失败：', error)
+  }
+
+  // TODO: 对接 POST /api/client/events（校验邀请码内成员、类型枚举、date 格式）
+}
 
 interface Cell {
   day: number | string
@@ -76,7 +185,7 @@ const cells = computed<Cell[]>(() => {
   }
   for (let d = 1; d <= daysInMonth; d++) {
     const date = fmt(year.value, month.value, d)
-    result.push({ day: d, date, dim: false, events: events.filter((e) => e.date === date) })
+    result.push({ day: d, date, dim: false, events: allEvents.value.filter((e) => e.date === date) })
   }
   let nextDay = 1
   while (result.length % 7 !== 0) {
@@ -104,7 +213,7 @@ function dotClass(type: FamilyEvent['type']): string {
   return map[type]
 }
 
-const dayEvents = computed(() => events.filter((e) => e.date === selected.value))
+const dayEvents = computed(() => allEvents.value.filter((e) => e.date === selected.value))
 
 function dateLabel(date: string): string {
   const d = new Date(date)
@@ -139,7 +248,8 @@ function toast(msg: string) {
 
 <style lang="scss" scoped>
 .calendarPage {
-  padding: 0 30rpx 40rpx;
+  padding-left: 30rpx;
+  padding-right: 30rpx;
 
   .calCard {
     padding: 20rpx;
@@ -233,7 +343,6 @@ function toast(msg: string) {
     border-radius: 50%;
     background: var(--primary);
     color: #fff;
-    font-size: 50rpx;
     position: fixed;
     right: 32rpx;
     bottom: 200rpx;

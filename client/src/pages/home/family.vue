@@ -85,7 +85,8 @@ function logout() {
 
 <style lang="scss" scoped>
 .familyPage {
-  padding: 0 30rpx 40rpx;
+  padding-left: 30rpx;
+  padding-right: 30rpx;
 
   .familyCard {
     text-align: center;

@@ -131,7 +131,8 @@ function confirmImport() {
 
 <style lang="scss" scoped>
 .expressPage {
-  padding: 0 30rpx 40rpx;
+  padding-left: 30rpx;
+  padding-right: 30rpx;
 
   .todayCard {
     .personDesc {
@@ -169,17 +170,6 @@ function confirmImport() {
 }
 
 .popupWindow {
-  width: 100%;
-  background: #fff;
-  border-radius: 40rpx 40rpx 0 0;
-  padding: 36rpx 32rpx 48rpx;
-
-  .title {
-    font-size: 32rpx;
-    font-weight: 600;
-    margin-bottom: 24rpx;
-  }
-
   .hero {
     height: 300rpx;
     border-radius: 28rpx;

@@ -226,3 +226,17 @@
   margin-right: 20rpx;
   @extend .f_center;
 }
+
+// 弹窗
+.popupWindow {
+  width: 100%;
+  background: #fff;
+  border-radius: 40rpx 40rpx 0 0;
+  padding: 36rpx 32rpx 48rpx;
+
+  .title {
+    font-size: 32rpx;
+    font-weight: 600;
+    margin-bottom: 24rpx;
+  }
+}

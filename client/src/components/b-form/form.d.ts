@@ -1,6 +1,6 @@
 export type FormType = 'text' | 'password' | 'select' | string
 export interface ItemOptionsInter {
-  value: number
+  value: number | string
   text: string
 }
 
