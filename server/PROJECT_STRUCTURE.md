@@ -20,27 +20,43 @@ koa-mysql-template/
 │       ├── private.key          # JWT 私钥（不提交仓库）
 │       └── public.key           # JWT 公钥（不提交仓库）
 │
+├── database/
+│   ├── schema.sql               # 全量建表语句（10 张表，可重复执行）
+│   └── run-migrate.js           # 迁移脚本：建表 + 写入种子菜谱
+│
 ├── router/
 │   ├── index.js                 # 路由自动扫描与注册
-│   └── user.router.js           # /user 相关路由
+│   ├── auth.router.js           # /api/auth 注册/登录/刷新/me
+│   ├── family.router.js         # /api/family 创建/加入/信息/重置邀请码
+│   ├── dish.router.js           # /api/dish 菜谱列表（冰箱匹配）/详情
+│   ├── fridge.router.js         # /api/fridge 冰箱食材池
+│   ├── shopping.router.js       # /api/shopping 采购清单（乐观锁 409）
+│   ├── express.router.js        # /api/express 粘贴解析/OCR/入库/已取
+│   ├── event.router.js          # /api/event 家庭日历事件
+│   ├── home.router.js           # /api/home 首页聚合
+│   └── user.router.js           # /user 练习用旧路由（正式接口在 /api 下）
 │
-├── controller/
-│   └── user.controller.js       # 用户控制器：处理请求、调用 service 并返回响应
+├── controller/                  # 与 router 一一对应：auth/family/dish/fridge/shopping/express/event/home
 │
-├── service/
-│   └── user.service.js          # 用户业务逻辑与数据库访问
+├── service/                     # 业务逻辑与 SQL：与 controller 一一对应，另有 event.types.js 枚举
 │
 ├── middleware/
 │   ├── common/                  # 全局通用中间件
-│   │   ├── errorHandler.js      # 统一错误处理 + 404
+│   │   ├── errorHandler.js      # 统一错误处理 + 404（支持业务错误码 err.code）
 │   │   ├── logger.js            # 请求访问日志
 │   │   ├── cors.js              # 跨域处理
 │   │   └── security.js          # 安全响应头
-│   └── user.middleware.js       # 示例路由级中间件
+│   ├── auth.middleware.js       # authRequired / familyRequired / familyOptional
+│   └── user.middleware.js       # 练习用旧中间件（正式流程在 auth 模块）
+│
+├── scripts/
+│   └── smoke-test.js            # 全链路冒烟测试（注册→家庭→冰箱→清单→快递→日历→聚合，42 项断言）
 │
 └── utils/
     ├── jwt.js                   # JWT 签发/校验（RS256）
-    └── bcryptPass.js            # bcrypt 密码加密
+    ├── bcryptPass.js            # bcrypt 密码加密
+    ├── parser.js                # 快递文本解析引擎（正则，移植自全家快递）
+    └── ocr.js                   # tesseract.js 识别封装（chi_sim，失败自动降级）
 ```
 
 ## 分层职责

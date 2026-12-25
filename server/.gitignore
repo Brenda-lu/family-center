@@ -74,6 +74,10 @@ web_modules/
 # 密钥文件：私钥严禁提交到仓库
 app/keys/
 *.key
+# OCR 上传的快递截图原图
+uploads/
+# tesseract.js 语言包缓存
+tessdata/
 # macOS 系统文件
 .DS_Store
 

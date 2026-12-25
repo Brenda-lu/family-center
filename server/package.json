@@ -19,7 +19,8 @@
 		"koa-multer": "^1.0.2",
 		"koa-router": "^14.0.0",
 		"mysql2": "^3.24.6",
-		"nodemon": "^3.1.14"
+		"nodemon": "^3.1.14",
+		"tesseract.js": "^7.0.0"
 	},
 	"devDependencies": {
 		"prettier": "^3.10.2"
