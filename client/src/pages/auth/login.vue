@@ -22,6 +22,7 @@
 import BForm from '@/components/b-form/b-form.vue'
 import { ref } from 'vue'
 import { _to } from '@/utils'
+import { api_login } from '@/service/auth'
 
 const loginForm = [
   { value: 'username', name: '用户名', rules: [{ required: true, errorMessage: '用户名 不能为空' }] },
@@ -37,13 +38,10 @@ const bFormRef = ref<InstanceType<typeof BForm>>()
 async function onLogin() {
   try {
     const formData = await bFormRef.value?.validate()
-    console.log('表单数据：', formData)
+    const res = await api_login(formData)
+    console.log('接口响应：', res)
 
-    // // TODO: 对接 /api/client/auth/login（RSA 加密密码，返回双令牌）
-    // const res = await loginApi(formData)
-    // console.log('接口响应：', res)
-
-    uni.reLaunch({ url: '/pages/home/index' })
+    // uni.reLaunch({ url: '/pages/home/index' })
   } catch (error) {
     console.error('登录失败：', error)
   }
