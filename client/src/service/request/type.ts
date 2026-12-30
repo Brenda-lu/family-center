@@ -1,20 +1,18 @@
-import type {
-  AxiosRequestConfig,
-  AxiosResponse,
-  InternalAxiosRequestConfig,
-} from 'axios';
+import type { AxiosRequestConfig, AxiosResponse, InternalAxiosRequestConfig } from 'axios'
 
-interface MyInterceptorsType<T> {
-  requestSuccessFn?: (
-    config: InternalAxiosRequestConfig,
-  ) => InternalAxiosRequestConfig;
-  requestFailureFn?: (err: any) => any;
-  responseSuccessFn?: (res: AxiosResponse<T>) => AxiosResponse<T>;
-  responseFailureFn?: (err: any) => any;
+export interface ajaxReturnType<T = any> {
+  code: number
+  message: string
+  data: T
 }
 
-export interface MyAxiosRequestConfig<
-  T = AxiosResponse,
-> extends AxiosRequestConfig {
-  interceptors?: MyInterceptorsType<T>;
+interface MyInterceptorsType<T> {
+  requestSuccessFn?: (config: InternalAxiosRequestConfig) => InternalAxiosRequestConfig
+  requestFailureFn?: (err: any) => any
+  responseSuccessFn?: (res: AxiosResponse<ajaxReturnType<T>>) => AxiosResponse<ajaxReturnType<T>>
+  responseFailureFn?: (err: any) => any
+}
+
+export interface MyAxiosRequestConfig<T = any> extends AxiosRequestConfig {
+  interceptors?: MyInterceptorsType<T>
 }

@@ -10,21 +10,22 @@
       <b-form ref="bFormRef" :formData="loginForm" />
       <button class="btn" @click="onLogin">登 录</button>
 
-      <view class="f_between">
-        <text class="link" @click="_to('/auth/register?mode=register')">注册新账号</text>
-        <text class="link" @click="_to('/auth/register?mode=join')">加入家庭</text>
+      <view class="f_center">
+        <text class="link" @click="_to('/auth/register')">注册新账号</text>
       </view>
     </view>
   </b-page>
 </template>
 
 <script setup lang="ts">
+import type { FormItemInter } from '@/components/b-form/form'
 import BForm from '@/components/b-form/b-form.vue'
 import { ref } from 'vue'
-import { _to } from '@/utils'
+import { useUserStore } from '@/stores/user'
 import { api_login } from '@/service/auth'
+import { _to } from '@/utils'
 
-const loginForm = [
+const loginForm: FormItemInter[] = [
   { value: 'username', name: '用户名', rules: [{ required: true, errorMessage: '用户名 不能为空' }] },
   {
     value: 'password',
@@ -34,14 +35,15 @@ const loginForm = [
   }
 ]
 
+const userStore = useUserStore()
 const bFormRef = ref<InstanceType<typeof BForm>>()
 async function onLogin() {
   try {
     const formData = await bFormRef.value?.validate()
     const res = await api_login(formData)
-    console.log('接口响应：', res)
+    userStore.setUserInfo(res)
 
-    // uni.reLaunch({ url: '/pages/home/index' })
+    uni.reLaunch({ url: '/pages/home/index' })
   } catch (error) {
     console.error('登录失败：', error)
   }

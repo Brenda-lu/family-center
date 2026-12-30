@@ -15,7 +15,6 @@
           :localdata="_.options"
           :placeholder="_.placeholder || `请选择${_.name}`"
           :disabled="_.disabled"
-          @change="changeHandle($event, _)"
         />
         <!-- 单选面板 -->
         <view class="selectShowClass f_start" v-else-if="_.type === 'selectShow'">
@@ -105,10 +104,6 @@ function validate(): any {
       reject(error)
     }
   })
-}
-
-function changeHandle(e: Event, item: FormItemInter) {
-  console.log(e, item)
 }
 </script>
 

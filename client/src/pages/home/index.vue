@@ -3,10 +3,10 @@
     <!-- 个人信息 -->
     <view class="header f_between">
       <view class="f_start">
-        <view class="avatar">卢</view>
+        <view class="avatar">{{ userStore.userInfo?.username?.charAt(0) ?? '' }}</view>
         <view class="desc">
-          <view class="hello">早上好，美美</view>
-          <view class="hint">小卢家 · 3 位成员</view>
+          <view class="hello">{{ getGreeting() }}，{{ userStore.userInfo?.username }}</view>
+          <view class="hint">{{ userStore.familyInfo?.name }} · {{ userStore.familyInfo?.member_count }} 位成员</view>
         </view>
       </view>
 
@@ -54,7 +54,20 @@
 
 <script setup lang="ts">
 import { computed } from 'vue'
+import { useUserStore } from '@/stores/user'
 import { expressRecords, events, shoppingItems, typeTagClass } from '@/mock'
+
+const userStore = useUserStore()
+userStore.getUserAction() // 获取当前用户的家庭信息
+function getGreeting(): string {
+  const hour = new Date().getHours()
+
+  if (hour >= 5 && hour < 11) return '早上好'
+  if (hour >= 11 && hour < 13) return '中午好'
+  if (hour >= 13 && hour < 18) return '下午好'
+  if (hour >= 18 && hour < 23) return '晚上好'
+  return '夜深了'
+}
 
 const pendingCount = computed(() => expressRecords.filter((r) => !r.taken).length)
 const undoneCount = computed(() => shoppingItems.filter((i) => !i.done).length)

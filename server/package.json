@@ -1,10 +1,15 @@
 {
 	"name": "server",
 	"version": "1.0.0",
-	"description": "",
-	"main": "index.js",
+	"description": "全家计划服务端：Koa + TypeScript strict + MySQL",
+	"main": "dist/index.js",
 	"scripts": {
-		"start": "nodemon index.js"
+		"dev": "tsx watch index.ts",
+		"start": "node dist/index.js",
+		"build": "tsc",
+		"type-check": "tsc --noEmit",
+		"migrate": "node database/run-migrate.js",
+		"smoke": "node scripts/smoke-test.js"
 	},
 	"keywords": [],
 	"author": "",
@@ -19,10 +24,18 @@
 		"koa-multer": "^1.0.2",
 		"koa-router": "^14.0.0",
 		"mysql2": "^3.24.6",
-		"nodemon": "^3.1.14",
 		"tesseract.js": "^7.0.0"
 	},
 	"devDependencies": {
-		"prettier": "^3.10.2"
+		"@types/bcrypt": "^6.0.0",
+		"@types/jsonwebtoken": "^9.0.10",
+		"@types/koa": "^3.0.6",
+		"@types/koa-bodyparser": "^4.3.13",
+		"@types/koa-multer": "^1.0.5",
+		"@types/koa-router": "^7.4.10",
+		"@types/node": "^26.6.12",
+		"prettier": "^3.10.2",
+		"tsx": "^4.23.16",
+		"typescript": "^7.1.2"
 	}
 }

@@ -1,11 +1,14 @@
 import { myRequest } from '.'
 import type { IAccount } from '@/types'
 
-// 账号登录
-export const api_login = (data: IAccount) => myRequest.post({ url: '/api/client/auth/login', data })
-
-// // 根据id获取用户信息
-// export const api_getUserInfoById = (id: number) => myRequest.get({ url: `/users/${id}` })
+const prefix = '/api/client/auth'
+// 登录
+export const api_login = (data: IAccount) => myRequest.post({ url: `${prefix}/login`, data })
+// 注册
+export const api_register = (data: IAccount) => myRequest.post({ url: `${prefix}/register`, data })
+// 根据id获取用户信息
+export const api_getFamilyById = (params: { id: string | number }) =>
+  myRequest.get({ url: `${prefix}/getFamilyById`, params })
 
 // // 根据角色id获取菜单列表
 // export const api_getUserMenusByRoleId = (id: number) => myRequest.get({ url: `/role/${id}/menu` })

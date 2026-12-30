@@ -31,6 +31,12 @@
   align-items: center;
 }
 
+.f_end {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+}
+
 // 按钮
 .btn {
   @extend .f_center;

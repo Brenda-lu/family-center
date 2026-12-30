@@ -4,16 +4,20 @@
 
     <view class="familyPage">
       <view class="card familyCard">
-        <view class="name">小卢家</view>
-        <view class="hint">创建于 2026-12 · 3 位成员</view>
+        <view class="name">{{ userStore.familyInfo?.name }}</view>
+        <view class="hint">
+          创建于 {{ userStore.familyInfo?.createAt }} · {{ userStore.familyInfo?.member_count }} 位成员
+        </view>
 
         <view class="invite">
           <view class="hint">家庭邀请码</view>
-          <view class="code">LUJIA-8842</view>
+          <view class="code">{{ userStore.familyInfo?.invite_code }}</view>
           <view class="inviteAct f_center">
             <text @click="copyCode">复制</text>
-            <text style="color: var(--muted)">|</text>
-            <text @click="resetCode">重置（管理员）</text>
+            <block v-if="userStore.familyInfo?.role == 'admin'">
+              <text style="color: var(--muted)">|</text>
+              <text @click="resetCode">重置</text>
+            </block>
           </view>
         </view>
       </view>
@@ -48,12 +52,16 @@
 
 <script setup lang="ts">
 import { family } from '@/mock'
+import { useUserStore } from '@/stores/user'
+
+const userStore = useUserStore()
 
 const members = family.members
 
 function copyCode() {
+  if (!userStore.familyInfo?.invite_code) return
   uni.setClipboardData({
-    data: family.inviteCode,
+    data: userStore.familyInfo?.invite_code,
     success: () => uni.showToast({ title: '邀请码已复制', icon: 'none' })
   })
 }

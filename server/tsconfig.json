@@ -1,0 +1,33 @@
+{
+	"compilerOptions": {
+		/* 编译目标：Node 18+，ES2022 支持顶层 await / .at() 等现代语法 */
+		"target": "ES2022",
+		/* 编译为 CommonJS：源码用 import/export，产物 require/module.exports */
+		"module": "commonjs",
+		/* 全链路 strict：简历叙事的核心卖点，也是真实项目的质量底线 */
+		"strict": true,
+		"noImplicitOverride": true,
+		"noFallthroughCasesInSwitch": true,
+		"noUnusedLocals": true,
+		"noUnusedParameters": true,
+		"esModuleInterop": true,
+		"forceConsistentCasingInFileNames": true,
+		/* 跳过第三方包内部类型检查，只对自己的代码严格 */
+		"skipLibCheck": true,
+		"outDir": "dist",
+		"declaration": false,
+		"sourceMap": false,
+		"typeRoots": ["./node_modules/@types", "./types"]
+	},
+	/* 只检查业务源码；database/ 与 scripts/ 是工具脚本，保持 JS */
+	"include": [
+		"index.ts",
+		"app/**/*.ts",
+		"controller/**/*.ts",
+		"middleware/**/*.ts",
+		"router/**/*.ts",
+		"service/**/*.ts",
+		"utils/**/*.ts",
+		"types/**/*.ts"
+	]
+}
