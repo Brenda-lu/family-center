@@ -14,7 +14,9 @@ class AuthController {
   async register(ctx: newContext) {
     const { username, password, inviteCode } = ctx.request.body
 
-    if (await findByUsername(username)) {
+    // 校验用户名是否存在
+    const hasUser = await findByUsername(username)
+    if (hasUser.length > 0) {
       return ctx.app.emit('error', { code: 400, msg: '用户名已存在' }, ctx)
     }
 
@@ -41,7 +43,7 @@ class AuthController {
     }
 
     const userResult: UsersRow = { id: userId, username }
-    ctx.body = success({ ...userResult, token: signToken(userResult) })
+    ctx.body = success('注册成功', { ...userResult, token: signToken(userResult) })
   }
 
   // 登录
@@ -60,7 +62,7 @@ class AuthController {
     }
 
     const userResult: UsersRow = { id: user.id, username }
-    ctx.body = success({ ...userResult, token: signToken(userResult) })
+    ctx.body = success('登录成功', { ...userResult, token: signToken(userResult) })
   }
 
   // 获取用户的家庭信息
@@ -76,7 +78,7 @@ class AuthController {
       return ctx.app.emit('error', { code: 400, msg: '查询家庭成员失败' }, ctx)
     }
 
-    ctx.body = success(family)
+    ctx.body = success('查询家庭信息成功', family)
   }
 }
 

@@ -4,7 +4,5 @@ export interface newContext extends Context {
   request: {
     body: Record<string, any>
   }
-  query: {
-    [item: string]: any
-  }
+  query: Record<string, any>
 }

@@ -12,6 +12,6 @@ export const error = (err: { code: number; msg: string; data?: any } | Error, ct
   ctx.body = { code, message: msg, data }
 }
 
-export const success = (data: any) => {
-  return { code: 0, message: 'ok', data }
+export const success = (message: string = 'ok', data: any = null) => {
+  return { code: 0, message, data }
 }

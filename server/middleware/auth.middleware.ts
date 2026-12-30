@@ -6,52 +6,40 @@
  */
 import type { newContext } from '../types/myKoa'
 import type { Next } from 'koa'
-
-// import { verifyToken, type TokenPayload } from '../utils/jwt'
+import type { UsersRow } from '../types/entities'
+import { verifyToken } from '../utils/jwt'
 // import type { FamilyMemberContext } from '../types/koa'
 
 // 用户名和密码判空
 export const verifyParams = async (ctx: newContext, next: Next) => {
   const { username, password } = ctx.request.body
   if (!username || !password) {
-    ctx.status = 400
-    ctx.body = { code: 400, message: '用户名和密码不能为空', data: null }
-    return
+    return ctx.app.emit('error', { code: 400, msg: '用户名密码不能为空' }, ctx)
   }
 
   await next()
 }
 
+// 登录态校验：无 token 或校验失败直接返回 401，不再向后执行
+export async function authRequired(ctx: newContext, next: Next) {
+  const header = ctx.headers['authorization'] || ''
+  const token = header.startsWith('Bearer ') ? header.slice(7) : ''
+  if (!token) {
+    return ctx.app.emit('error', { code: 401, msg: '未登录' }, ctx)
+  }
+
+  let userResult: UsersRow
+  try {
+    userResult = verifyToken(token)
+  } catch {
+    return ctx.app.emit('error', { code: 401, msg: '登录已过期，请重新登录' }, ctx)
+  }
+
+  ctx.user = userResult
+  await next()
+}
+
 /* ---------------------------------- 以下未确认 --------------------------------- */
-
-// /** 登录态校验：无 token 或校验失败直接返回 401，不再向后执行 */
-// export async function authRequired(ctx: Context, next: Next): Promise<void> {
-//   const header = ctx.headers['authorization'] || ''
-//   const token = header.startsWith('Bearer ') ? header.slice(7) : ''
-//   if (!token) {
-//     ctx.status = 401
-//     ctx.body = { code: 401, message: '未登录', data: null }
-//     return
-//   }
-//   let payload: TokenPayload
-//   try {
-//     payload = verifyToken(token)
-//   } catch {
-//     ctx.status = 401
-//     ctx.body = { code: 401, message: '登录已过期，请重新登录', data: null }
-//     return
-//   }
-//   if (payload.type === 'refresh') {
-//     ctx.status = 401
-//     ctx.body = { code: 401, message: '请使用访问令牌', data: null }
-//     return
-//   }
-//   ctx.user = { id: payload.userId as number, username: payload.username as string }
-
-//   // 注意：next 必须在 try 之外执行，否则下游抛出的业务错误（400/403/409）会被这里误捕获成 401
-//   await next()
-// }
-
 // /** 家庭上下文校验：第一期一个用户只属于一个家庭，查不到成员关系视为未加入家庭 */
 // export async function familyRequired(ctx: Context, next: Next): Promise<void> {
 //   const rows = await query<FamilyMemberContext>(
